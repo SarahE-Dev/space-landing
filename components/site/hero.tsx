@@ -18,39 +18,32 @@ export default function Hero() {
       id="home"
       className="relative isolate min-h-[100svh] overflow-hidden pt-20"
     >
-      {/* Full-bleed atmospheric wash — no hard right edge; soft radial fades only */}
+      {/*
+        Atmosphere ONLY — right side must stay transparent so the fixed WebGL
+        layer (z-0 behind this z-10 stack) shows through without a hard seam.
+      */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 70% 55% at 18% 22%, rgba(34,211,238,0.11), transparent 58%), radial-gradient(ellipse 55% 50% at 72% 48%, rgba(255,45,149,0.1), transparent 60%), radial-gradient(ellipse 80% 70% at 40% 100%, rgba(88,28,135,0.28), transparent 55%), linear-gradient(180deg, #05010d 0%, #0a0618 50%, #070312 100%)",
+          background: isMobile
+            ? "radial-gradient(ellipse 80% 60% at 20% 20%, rgba(34,211,238,0.12), transparent 55%), radial-gradient(ellipse 90% 70% at 40% 100%, rgba(88,28,135,0.35), transparent 55%), linear-gradient(180deg, #05010d 0%, #0a0618 45%, #070312 100%)"
+            : "radial-gradient(ellipse 70% 55% at 16% 22%, rgba(34,211,238,0.14), transparent 58%), radial-gradient(ellipse 50% 55% at 82% 46%, rgba(255,45,149,0.07), transparent 65%), linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.97) 24%, rgba(5,1,13,0.72) 38%, rgba(5,1,13,0.32) 52%, rgba(5,1,13,0.08) 64%, transparent 76%)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-soft-light"
+        className="pointer-events-none absolute inset-0 opacity-[0.1] mix-blend-soft-light md:right-[45%]"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
         }}
       />
-      {/* Soft readability veil behind copy — long fade into the 3D, no hard cutoff */}
-      {!isMobile && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-[1]"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(5,1,13,0.82) 0%, rgba(5,1,13,0.55) 36%, rgba(5,1,13,0.18) 58%, transparent 76%)",
-          }}
-        />
-      )}
 
       {showFallback && (
         <div
           className={`pointer-events-none absolute inset-y-0 right-0 z-0 ${
-            isMobile ? "left-0 opacity-55" : "left-[28%] opacity-95"
+            isMobile ? "left-0 opacity-55" : "left-[30%] opacity-95"
           }`}
         >
           <ExperienceFallback />

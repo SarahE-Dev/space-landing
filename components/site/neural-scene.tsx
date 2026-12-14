@@ -5,6 +5,65 @@ import { Canvas, useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 import type { WebGLQuality } from "@/hooks/use-webgl-quality"
 
+/** Soft radial glow texture for additive billboard "fake bloom" (keeps canvas alpha). */
+let cachedGlowTexture: THREE.CanvasTexture | null | undefined
+
+function getGlowTexture() {
+  if (cachedGlowTexture !== undefined) return cachedGlowTexture
+  if (typeof document === "undefined") {
+    cachedGlowTexture = null
+    return null
+  }
+  const size = 160
+  const canvas = document.createElement("canvas")
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext("2d")
+  if (!ctx) {
+    cachedGlowTexture = null
+    return null
+  }
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  g.addColorStop(0, "rgba(255,255,255,1)")
+  g.addColorStop(0.22, "rgba(255,255,255,0.65)")
+  g.addColorStop(0.5, "rgba(255,255,255,0.18)")
+  g.addColorStop(1, "rgba(255,255,255,0)")
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, size, size)
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  cachedGlowTexture = tex
+  return tex
+}
+
+function GlowSprite({
+  color,
+  scale = 2.4,
+  opacity = 0.55,
+  position = [0, 0, 0] as [number, number, number],
+}: {
+  color: string
+  scale?: number
+  opacity?: number
+  position?: [number, number, number]
+}) {
+  const texture = useMemo(() => getGlowTexture(), [])
+  if (!texture) return null
+  return (
+    <sprite position={position} scale={[scale, scale, 1]}>
+      <spriteMaterial
+        map={texture}
+        color={color}
+        transparent
+        opacity={opacity}
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+        toneMapped={false}
+      />
+    </sprite>
+  )
+}
+
 type NodeData = {
   position: THREE.Vector3
   phase: number
@@ -105,10 +164,12 @@ const coreFragment = /* glsl */ `
     float pulse = 0.55 + 0.45 * sin(uTime * 1.6 + n * 6.2831);
 
     vec3 color = mix(uColorCore, uColorRim, fresnel);
-    color += uColorRim * fresnel * (0.65 + uMorph * 0.55);
-    color += vec3(0.15, 0.35, 0.4) * n * pulse;
+    color += uColorRim * fresnel * (1.1 + uMorph * 0.7);
+    color += vec3(0.25, 0.55, 0.65) * n * pulse;
+    color *= 1.15 + pulse * 0.35;
 
-    float alpha = 0.72 + fresnel * 0.28;
+    // High alpha so transparent-canvas compositing stays visible (additive alpha was ~0)
+    float alpha = 0.92 + fresnel * 0.08;
     gl_FragColor = vec4(color, alpha);
   }
 `
@@ -160,19 +221,34 @@ function ShaderCore({
 
   return (
     <group ref={groupRef}>
+      {/* Additive glow shells — fake bloom without opaque EffectComposer */}
+      <GlowSprite color="#67e8f9" scale={3.8} opacity={0.65} />
+      <GlowSprite color="#ff2d95" scale={3.0} opacity={0.55} />
+      <GlowSprite color="#a5f3fc" scale={1.5} opacity={0.75} />
+
       <mesh ref={shellRef}>
-        <sphereGeometry args={[0.92, 48, 48]} />
+        <sphereGeometry args={[0.98, 48, 48]} />
         <meshBasicMaterial
           color="#ff2d95"
           transparent
-          opacity={0.1}
+          opacity={0.22}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
+          toneMapped={false}
+        />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[1.18, 32, 32]} />
+        <meshBasicMaterial
+          color="#22d3ee"
+          transparent
+          opacity={0.12}
+          depthWrite={false}
+          toneMapped={false}
         />
       </mesh>
 
       <mesh>
-        <icosahedronGeometry args={[0.56, 3]} />
+        <icosahedronGeometry args={[0.58, 3]} />
         <shaderMaterial
           ref={matRef}
           vertexShader={coreVertex}
@@ -184,33 +260,28 @@ function ShaderCore({
       </mesh>
 
       <mesh ref={latticeRef}>
-        <icosahedronGeometry args={[0.5, 1]} />
-        <meshStandardMaterial
-          color="#22d3ee"
-          emissive="#22d3ee"
-          emissiveIntensity={0.9}
+        <icosahedronGeometry args={[0.52, 1]} />
+        <meshBasicMaterial
+          color="#67e8f9"
           wireframe
           transparent
-          opacity={0.45}
+          opacity={0.85}
+          depthWrite={false}
+          toneMapped={false}
         />
       </mesh>
 
       <mesh>
-        <sphereGeometry args={[0.2, 48, 48]} />
-        <meshStandardMaterial
-          color="#e0f7ff"
-          emissive="#22d3ee"
-          emissiveIntensity={2.8}
-          roughness={0.15}
-        />
+        <sphereGeometry args={[0.22, 48, 48]} />
+        <meshBasicMaterial color="#e0f7ff" toneMapped={false} />
       </mesh>
       <mesh>
-        <sphereGeometry args={[0.08, 24, 24]} />
-        <meshBasicMaterial color="#ffffff" />
+        <sphereGeometry args={[0.1, 24, 24]} />
+        <meshBasicMaterial color="#ffffff" toneMapped={false} />
       </mesh>
 
-      <pointLight color="#67e8f9" intensity={2.4} distance={5} decay={2} />
-      <pointLight color="#ff2d95" intensity={1.6} distance={4} decay={2} position={[0.4, -0.25, 0.3]} />
+      <pointLight color="#67e8f9" intensity={3.2} distance={6} decay={2} />
+      <pointLight color="#ff2d95" intensity={2.2} distance={5} decay={2} position={[0.4, -0.25, 0.3]} />
     </group>
   )
 }
@@ -257,21 +328,19 @@ function NeuralNetwork({
           <meshBasicMaterial
             color={tube.color}
             transparent
-            opacity={0.26}
+            opacity={0.75}
             depthWrite={false}
-            blending={THREE.AdditiveBlending}
+            toneMapped={false}
           />
         </mesh>
       ))}
       <group ref={nodesRef}>
         {nodes.map((node, i) => (
           <mesh key={i} position={node.position}>
-            <sphereGeometry args={[node.size, light ? 10 : 14, light ? 10 : 14]} />
-            <meshStandardMaterial
+            <sphereGeometry args={[node.size * 1.25, light ? 10 : 14, light ? 10 : 14]} />
+            <meshBasicMaterial
               color={i % 3 === 0 ? "#ff2d95" : "#67e8f9"}
-              emissive={i % 3 === 0 ? "#ff2d95" : "#22d3ee"}
-              emissiveIntensity={1.5}
-              roughness={0.3}
+              toneMapped={false}
             />
           </mesh>
         ))}
@@ -324,13 +393,13 @@ function DataFlows({
         <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.048}
+        size={0.07}
         color="#e0f7ff"
         transparent
-        opacity={0.92}
+        opacity={1}
         sizeAttenuation
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        toneMapped={false}
       />
     </points>
   )
@@ -359,12 +428,14 @@ function DriftField({ count, animate }: { count: number; animate: boolean }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.015}
-        color="#a855f7"
+        size={0.022}
+        color="#c084fc"
         transparent
-        opacity={0.45}
+        opacity={0.7}
         depthWrite={false}
         sizeAttenuation
+        blending={THREE.AdditiveBlending}
+        toneMapped={false}
       />
     </points>
   )
@@ -399,15 +470,15 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
     const targetMorph = THREE.MathUtils.smoothstep(p, 0.02, 0.28) * 0.85 + THREE.MathUtils.smoothstep(p, 0.28, 0.55) * 0.4
     morph.current += (targetMorph - morph.current) * 0.06
 
-    // Camera path: core framed on the right third, whole sphere visible, soft bleed left
+    // Camera path: core framed mid-right so the whole sphere + streams stay on-screen
     const cam = state.camera
-    const camX = 1.35 + p * 0.4
-    const camY = 0.1 + Math.sin(p * Math.PI) * 0.28
-    const camZ = 3.4 - p * 0.95
+    const camX = 1.55 + p * 0.35
+    const camY = 0.08 + Math.sin(p * Math.PI) * 0.25
+    const camZ = 3.55 - p * 0.9
     cam.position.x += (camX - cam.position.x) * 0.05
     cam.position.y += (camY - cam.position.y) * 0.05
     cam.position.z += (camZ - cam.position.z) * 0.05
-    cam.lookAt(1.15, 0.05, 0)
+    cam.lookAt(1.35, 0.04, 0)
 
     if (rootRef.current) {
       rootRef.current.rotation.y = t * 0.04 + p * 1.2
@@ -442,26 +513,23 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
 
   return (
     <>
-      <ambientLight intensity={0.32} />
-      <directionalLight position={[3, 2, 4]} intensity={0.55} color="#c4b5fd" />
-      <pointLight name="key-light" position={[2.4, 1.2, 2]} intensity={1.55} color="#67e8f9" distance={10} />
+      <ambientLight intensity={0.45} />
+      <directionalLight position={[3, 2, 4]} intensity={0.7} color="#c4b5fd" />
+      <pointLight name="key-light" position={[2.4, 1.2, 2]} intensity={2.1} color="#67e8f9" distance={12} />
 
       <group ref={parallaxRef}>
-        <group ref={rootRef} position={[1.15, 0.05, 0]}>
+        <group ref={rootRef} position={[1.35, 0.04, 0]} scale={1.15}>
           <ShaderCore animate morph={morph} />
           <NeuralNetwork nodes={graph.nodes} links={graph.links} animate morph={morph} light={light} />
           <DataFlows
             links={graph.links}
             animate
             morph={morph}
-            count={light ? 24 : 52}
+            count={light ? 36 : 72}
           />
-          <DriftField count={light ? 40 : 90} animate />
+          <DriftField count={light ? 55 : 110} animate />
         </group>
       </group>
-
-      {/* No EffectComposer — its opaque framebuffer created a hard rectangular seam.
-          Glow comes from emissive materials + screen blend on the canvas wrapper. */}
     </>
   )
 }
@@ -540,23 +608,25 @@ export function NeuralSceneFallback({ dense = false }: { dense?: boolean }) {
 
 /** Full interactive experience canvas (desktop / low tier). */
 export function ExperienceCanvas({ quality, scrollProgress }: ExperienceProps) {
-  const dpr: [number, number] = quality === "high" ? [1, 2] : [1, 1.25]
+  const dpr: [number, number] = quality === "high" ? [1, 2] : [1, 1.35]
 
   return (
     <Canvas
       dpr={dpr}
-      camera={{ position: [1.35, 0.1, 3.4], fov: 40, near: 0.1, far: 40 }}
+      camera={{ position: [1.55, 0.08, 3.55], fov: 40, near: 0.1, far: 40 }}
       gl={{
         antialias: true,
         alpha: true,
-        premultipliedAlpha: false,
+        premultipliedAlpha: true,
+        preserveDrawingBuffer: true,
         powerPreference: "high-performance",
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.05,
+        toneMapping: THREE.NoToneMapping,
+        toneMappingExposure: 1,
       }}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0)
         gl.setClearAlpha(0)
+        gl.outputColorSpace = THREE.SRGBColorSpace
       }}
       style={{ background: "transparent", width: "100%", height: "100%" }}
     >

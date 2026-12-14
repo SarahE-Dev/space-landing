@@ -33,9 +33,10 @@ export function useWebGLQuality(): WebGLQuality {
       return
     }
 
-    const cores = navigator.hardwareConcurrency || 4
-    const memory = nav.deviceMemory || 4
-    const constrained = cores <= 4 || memory <= 4 || isNarrow
+    const cores = navigator.hardwareConcurrency || 8
+    const memory = nav.deviceMemory ?? 8
+    // Only drop to low on clearly weak devices or narrow tablets — 4-core VMs still get high
+    const constrained = cores <= 2 || memory <= 2 || isNarrow
 
     setTier(constrained ? "low" : "high")
   }, [reducedMotion, isMobile, isNarrow])

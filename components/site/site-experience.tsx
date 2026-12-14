@@ -12,8 +12,8 @@ const ExperienceCanvas = dynamic(
 
 /**
  * Fixed hero 3D layer for desktop — behind content (z-0).
- * Full-bleed + screen blend so dark clear/composer pixels dissolve into the page
- * (avoids the hard vertical panel seam from an opaque WebGL buffer).
+ * Transparent canvas (no screen-blend washout, no opaque EffectComposer panel).
+ * Glow comes from additive materials + soft glow sprites in the scene.
  */
 export default function SiteExperience() {
   const quality = useWebGLQuality()
@@ -52,11 +52,7 @@ export default function SiteExperience() {
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 hidden md:block"
-      style={{
-        opacity,
-        transition: "opacity 100ms linear",
-        mixBlendMode: "screen",
-      }}
+      style={{ opacity, transition: "opacity 100ms linear" }}
     >
       <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
     </div>
