@@ -63,7 +63,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-center px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         <div className="max-w-xl lg:max-w-[50%]">
           <motion.p
-            className="font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="font-display text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-7xl"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -74,7 +74,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1
-            className="mt-5 max-w-xl text-balance text-xl font-medium leading-snug text-slate-100 sm:text-2xl md:text-3xl"
+            className="mt-5 max-w-xl text-balance text-xl font-medium leading-snug tracking-tight text-slate-50 sm:text-2xl md:text-3xl"
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12 }}
@@ -91,7 +91,7 @@ export default function Hero() {
             {siteConfig.supporting}
           </motion.p>
           <motion.p
-            className="mt-3 text-sm uppercase tracking-[0.22em] text-cyan-300/80"
+            className="mt-3 text-sm font-medium uppercase tracking-[0.18em] text-cyan-300"
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.28 }}
@@ -105,14 +105,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.28 }}
           >
-            <Link
-              href="#contact"
-              className="btn-primary h-12 shadow-[0_0_28px_rgba(34,211,238,0.28)]"
-            >
+            <Link href="#contact" className="btn-primary h-12">
               Book a call
-            </Link>
-            <Link href="#work" className="btn-secondary h-12">
-              See featured work
             </Link>
           </motion.div>
         </div>

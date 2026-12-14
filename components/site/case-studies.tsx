@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import { featuredCaseStudies } from "@/lib/content"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import SectionHeading from "./section-heading"
@@ -22,7 +22,7 @@ export default function CaseStudies() {
           description="Problem, what I built, and the result, focused on the strongest AI and product builds."
         />
 
-        <div className="space-y-16 md:space-y-20">
+        <div className="space-y-14 md:space-y-16">
           {featuredCaseStudies.map((study, index) => (
             <motion.article
               key={study.id}
@@ -35,24 +35,24 @@ export default function CaseStudies() {
               }`}
             >
               <CaseStudyRibbon />
-              <div className="relative aspect-[16/10] overflow-hidden border border-white/12 bg-slate-950/50 shadow-[0_0_40px_rgba(34,211,238,0.04)] ring-1 ring-inset ring-white/[0.04]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] border border-white/[0.12] bg-slate-950/50">
                 <Image
                   src={study.image}
                   alt={`${study.title} preview`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top transition duration-500 hover:scale-[1.02]"
+                  className="object-cover object-top"
                   loading="lazy"
-                  quality={82}
+                  quality={90}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05010d]/50 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05010d]/40 via-transparent to-transparent" />
               </div>
 
               <div>
-                <p className="font-display text-xs uppercase tracking-[0.24em] text-fuchsia-300/80">
+                <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-fuchsia-300">
                   {study.client}
                 </p>
-                <h3 className="mt-2 font-display text-2xl text-white sm:text-3xl">
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   {study.title}
                 </h3>
                 <p className="mt-1 text-sm text-slate-400">
@@ -77,39 +77,23 @@ export default function CaseStudies() {
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {study.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-white/10 px-2.5 py-1 text-xs text-slate-300"
-                    >
+                    <span key={tech} className="chip">
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {(study.liveUrl || study.githubUrl) && (
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    {study.liveUrl && (
-                      <a
-                        href={study.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-cyan-200"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Live
-                      </a>
-                    )}
-                    {study.githubUrl && (
-                      <a
-                        href={study.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-medium text-fuchsia-300 hover:text-fuchsia-200"
-                      >
-                        <Github className="h-4 w-4" />
-                        Code
-                      </a>
-                    )}
+                {study.liveUrl && (
+                  <div className="mt-6">
+                    <a
+                      href={study.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-cyan-200"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Live site
+                    </a>
                   </div>
                 )}
               </div>
@@ -117,7 +101,7 @@ export default function CaseStudies() {
           ))}
         </div>
 
-        <div className="mt-14 text-center">
+        <div className="mt-12 text-center">
           <Link href="/projects" className="btn-secondary">
             View all projects
           </Link>

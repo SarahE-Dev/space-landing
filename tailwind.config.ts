@@ -67,9 +67,13 @@ const config: Config = {
   			}
   		},
   		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: 'var(--radius-sm)',
+  			DEFAULT: 'var(--radius)',
+  			md: 'var(--radius)',
+  			lg: 'var(--radius-lg)',
+  			xl: 'var(--radius-lg)',
+  			'2xl': 'var(--radius-lg)',
+  			full: 'var(--radius-pill)',
   		},
   		keyframes: {
   			'accordion-down': {

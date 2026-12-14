@@ -11,10 +11,10 @@ export default function NotFound() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(34,211,238,0.12),transparent_50%),radial-gradient(ellipse_at_70%_60%,rgba(255,45,149,0.1),transparent_45%)]"
         />
-        <p className="relative font-display text-xs uppercase tracking-[0.28em] text-cyan-300/80">
+        <p className="relative font-display text-xs font-medium uppercase tracking-[0.2em] text-cyan-300">
           404
         </p>
-        <h1 className="relative mt-4 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
+        <h1 className="relative mt-4 font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl md:text-6xl">
           This page drifted offline
         </h1>
         <p className="relative mt-4 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">

@@ -486,12 +486,11 @@ export const carePlan = {
 export const pricingNote =
   "Every project starts with a free call. Payment is 50% to start and 50% before launch."
 
+/** Trimmed primary nav: five destinations + Book a call CTA in the header */
 export const navItems = [
   { name: "Services", href: "#services" },
   { name: "Work", href: "#work" },
   { name: "Pricing", href: "#pricing" },
-  { name: "Process", href: "#process" },
   { name: "About", href: "#about" },
   { name: "Projects", href: "/projects" },
-  { name: "Contact", href: "#contact" },
 ]

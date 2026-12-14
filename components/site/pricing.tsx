@@ -20,26 +20,28 @@ export default function Pricing() {
           {pricingPackages.map((pkg) => (
             <div key={pkg.id} className="h-full min-h-0 self-stretch">
               <article
-                className={`group relative flex h-full min-h-full flex-col border p-6 transition duration-300 ${
+                className={`group relative flex h-full min-h-full flex-col rounded-[var(--radius)] border p-6 transition duration-200 ${
                   pkg.recommended
-                    ? "border-cyan-400/50 bg-gradient-to-b from-cyan-500/[0.08] to-fuchsia-500/[0.05] shadow-[0_0_40px_rgba(34,211,238,0.12)]"
-                    : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+                    ? "border-cyan-400/45 bg-gradient-to-b from-cyan-500/[0.08] to-fuchsia-500/[0.05]"
+                    : "border-white/[0.12] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.035]"
                 }`}
               >
                 {/* Reserved badge row: identical height on every card; badge never shifts tops */}
                 <div className="mb-3 flex h-7 shrink-0 items-center">
                   {pkg.recommended ? (
-                    <span className="rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-950">
+                    <span className="rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-950">
                       Most popular
                     </span>
                   ) : null}
                 </div>
 
-                <h3 className="font-display text-xl text-white">{pkg.name}</h3>
-                <p className="mt-3 text-xs uppercase tracking-[0.18em] text-slate-400">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-white">
+                  {pkg.name}
+                </h3>
+                <p className="mt-3 text-xs font-medium uppercase tracking-[0.16em] text-slate-400">
                   {pkg.pricePrefix}
                 </p>
-                <p className="mt-1 font-display text-3xl font-semibold text-white">
+                <p className="mt-1 font-display text-3xl font-semibold tracking-tight text-white">
                   {pkg.price}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">
@@ -59,7 +61,7 @@ export default function Pricing() {
                 </ul>
 
                 {"addOn" in pkg && pkg.addOn && (
-                  <div className="mt-5 border border-dashed border-fuchsia-400/30 bg-fuchsia-500/[0.04] p-3 text-sm">
+                  <div className="mt-5 rounded-[var(--radius-sm)] border border-dashed border-fuchsia-400/30 bg-fuchsia-500/[0.04] p-3 text-sm">
                     <p className="font-medium text-fuchsia-200">
                       Optional: {pkg.addOn.name}{" "}
                       <span className="text-fuchsia-300">{pkg.addOn.price}</span>
@@ -83,13 +85,15 @@ export default function Pricing() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col gap-5 border border-white/10 bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-5 rounded-[var(--radius)] border border-white/[0.12] bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-display text-lg text-white">{carePlan.name}</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-400">
+            <p className="font-display text-lg font-semibold tracking-tight text-white">
+              {carePlan.name}
+            </p>
+            <p className="mt-1 text-xs font-medium uppercase tracking-[0.16em] text-slate-400">
               {carePlan.pricePrefix}
             </p>
-            <p className="mt-1 font-display text-2xl font-semibold text-white">
+            <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-white">
               {carePlan.price}
               <span className="text-base font-normal text-slate-400">
                 {carePlan.priceSuffix}

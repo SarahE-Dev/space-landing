@@ -37,7 +37,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
-              className="relative border-t border-cyan-400/30 pt-7 transition duration-300 hover:border-cyan-300/50"
+              className="relative border-t border-cyan-400/35 pt-7 transition duration-200 hover:border-cyan-300/55"
             >
               <ServiceAccent
                 color={accentColors[service.id as keyof typeof accentColors] ?? "#22d3ee"}

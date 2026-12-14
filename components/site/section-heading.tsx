@@ -26,11 +26,11 @@ export default function SectionHeading({
       transition={{ duration: 0.5 }}
     >
       {eyebrow && (
-        <p className="mb-3 font-display text-[11px] uppercase tracking-[0.3em] text-cyan-300/85">
+        <p className="mb-3 font-display text-[11px] font-medium uppercase tracking-[0.22em] text-cyan-300">
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-[2.75rem] md:leading-[1.15]">
+      <h2 className="font-display text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl md:text-[2.75rem] md:leading-[1.12]">
         {title}
       </h2>
       {description && (

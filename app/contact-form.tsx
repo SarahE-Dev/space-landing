@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Send, Mail, User, MessageSquare, CheckCircle, AlertCircle, Loader } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/lib/content"
 
 interface FormData {
@@ -99,8 +98,7 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
     }
   }
 
-  const fieldClass =
-    "w-full border border-white/15 bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/60 focus:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/40"
+  const fieldClass = "field"
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -204,7 +202,7 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className={`flex items-center gap-3 border px-4 py-3 text-sm ${
+              className={`flex items-center gap-3 rounded-[var(--radius-sm)] border px-4 py-3 text-sm ${
                 status.type === "success"
                   ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-200"
                   : status.type === "error"
@@ -221,15 +219,15 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
         </AnimatePresence>
 
         <div className="pt-1">
-          <Button
+          <button
             type="submit"
             disabled={status.type === "loading"}
-            className="btn-primary h-12 w-full rounded-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-8"
+            className="btn-primary h-12 w-full disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-8"
           >
             {status.type === "loading" ? (
               <span className="inline-flex items-center gap-2">
                 <Loader className="h-4 w-4 animate-spin" />
-                Sending…
+                Sending...
               </span>
             ) : (
               <span className="inline-flex items-center gap-2">
@@ -237,27 +235,34 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
                 Send message
               </span>
             )}
-          </Button>
+          </button>
         </div>
       </form>
 
-      <div className="mt-10 border-t border-white/10 pt-6 text-sm text-slate-400">
+      <div className="mt-10 border-t border-white/[0.12] pt-6 text-sm text-slate-400">
         <p className="mb-3">Or reach out directly:</p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+        <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
           <a
             href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center gap-2 text-slate-300 transition hover:text-cyan-300"
+            className="text-slate-300 transition hover:text-cyan-300"
           >
-            <Mail className="h-4 w-4" />
             {siteConfig.email}
           </a>
           <a
             href={siteConfig.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-slate-300 transition hover:text-fuchsia-300"
+            className="text-slate-300 transition hover:text-cyan-300"
           >
             LinkedIn
+          </a>
+          <a
+            href={siteConfig.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-300 transition hover:text-cyan-300"
+          >
+            GitHub
           </a>
         </div>
       </div>

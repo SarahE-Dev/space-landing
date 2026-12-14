@@ -25,7 +25,7 @@ export default function About() {
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="mt-8 border-l-2 border-fuchsia-400/60 pl-4 text-lg italic text-slate-200">
+            <blockquote className="mt-8 border-l-2 border-fuchsia-400/70 pl-4 text-lg italic tracking-tight text-slate-100">
               “{aboutContent.quote}”
             </blockquote>
             <div className="mt-8">
@@ -48,8 +48,8 @@ export default function About() {
             className="space-y-6 lg:pt-16"
           >
             {aboutContent.highlights.map((item) => (
-              <div key={item.label} className="border-t border-white/10 pt-4">
-                <p className="font-display text-sm uppercase tracking-[0.18em] text-cyan-300/80">
+              <div key={item.label} className="border-t border-white/[0.12] pt-4">
+                <p className="font-display text-sm font-medium uppercase tracking-[0.16em] text-cyan-300">
                   {item.label}
                 </p>
                 <p className="mt-2 text-sm text-slate-300">{item.detail}</p>
@@ -58,17 +58,19 @@ export default function About() {
           </motion.aside>
         </div>
 
-        <div className="mt-16 border-t border-white/10 pt-12">
-          <h3 className="font-display text-xl text-white sm:text-2xl">Experience</h3>
-          <ul className="mt-8 divide-y divide-white/10 border-t border-white/10">
+        <div className="mt-16 border-t border-white/[0.12] pt-12">
+          <h3 className="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
+            Experience
+          </h3>
+          <ul className="mt-8 divide-y divide-white/[0.12] border-t border-white/[0.12]">
             {experience.map((item) => (
               <li
                 key={`${item.company}-${item.title}`}
                 className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-4"
               >
-                <p className="text-xs text-fuchsia-300/80 sm:text-sm">{item.year}</p>
+                <p className="text-xs text-fuchsia-300 sm:text-sm">{item.year}</p>
                 <div>
-                  <p className="text-sm font-medium text-white sm:text-base">
+                  <p className="text-sm font-medium tracking-tight text-white sm:text-base">
                     {item.title}
                     <span className="text-slate-400"> · {item.company}</span>
                   </p>

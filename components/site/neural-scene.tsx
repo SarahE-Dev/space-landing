@@ -610,7 +610,8 @@ export function NeuralSceneFallback({ dense = false }: { dense?: boolean }) {
 
 /** Full interactive experience canvas (desktop / low tier). */
 export function ExperienceCanvas({ quality, scrollProgress }: ExperienceProps) {
-  const dpr: [number, number] = quality === "high" ? [1, 2] : [1, 1.35]
+  // Match device pixel ratio (capped at 2) so the core stays crisp
+  const dpr: [number, number] = quality === "high" ? [1, 2] : [1, 1.75]
 
   return (
     <Canvas
