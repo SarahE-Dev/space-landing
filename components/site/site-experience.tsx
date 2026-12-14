@@ -11,9 +11,8 @@ const ExperienceCanvas = dynamic(
 )
 
 /**
- * Fixed hero 3D layer for desktop — behind content (z-0).
- * Transparent canvas (no screen-blend washout, no opaque EffectComposer panel).
- * Glow comes from additive materials + soft glow sprites in the scene.
+ * Fixed hero 3D — right half only so the core sits ~70–75% across the page.
+ * Soft left fade (painted overlay) keeps seam-free blending into the text column.
  */
 export default function SiteExperience() {
   const quality = useWebGLQuality()
@@ -51,10 +50,20 @@ export default function SiteExperience() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 hidden md:block"
+      className="pointer-events-none fixed inset-y-0 right-0 z-0 hidden w-[56%] md:block lg:w-[54%] xl:w-[52%]"
       style={{ opacity, transition: "opacity 100ms linear" }}
     >
-      <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
+      <div className="absolute inset-0">
+        <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
+      </div>
+      {/* Soft dissolve into the text column — no hard panel edge */}
+      <div
+        className="absolute inset-y-0 left-0 z-[1] w-[48%] max-w-[280px]"
+        style={{
+          background:
+            "linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.92) 22%, rgba(5,1,13,0.55) 52%, rgba(5,1,13,0.18) 78%, transparent 100%)",
+        }}
+      />
     </div>
   )
 }
