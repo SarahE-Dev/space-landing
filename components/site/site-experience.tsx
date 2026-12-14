@@ -12,7 +12,8 @@ const ExperienceCanvas = dynamic(
 
 /**
  * Fixed hero 3D layer for desktop — behind content (z-0).
- * Fully fades out before Services/Work so body copy stays clean.
+ * Full-bleed + screen blend so dark clear/composer pixels dissolve into the page
+ * (avoids the hard vertical panel seam from an opaque WebGL buffer).
  */
 export default function SiteExperience() {
   const quality = useWebGLQuality()
@@ -27,7 +28,6 @@ export default function SiteExperience() {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
       scrollProgress.current = Math.min(1, Math.max(0, window.scrollY / max))
 
-      // Visible only through the hero. Gone by ~70% of first viewport.
       const t = window.scrollY / Math.max(1, window.innerHeight * 0.7)
       setOpacity(Math.max(0, 1 - t))
     }
@@ -46,26 +46,19 @@ export default function SiteExperience() {
   }, [quality])
 
   if (quality === "none") return null
-  // Unmount when fully faded to free GPU and guarantee no bleed-through
   if (opacity <= 0.02) return null
 
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 hidden md:block"
-      style={{ opacity, transition: "opacity 100ms linear" }}
+      style={{
+        opacity,
+        transition: "opacity 100ms linear",
+        mixBlendMode: "screen",
+      }}
     >
-      <div
-        className="absolute inset-0"
-        style={{
-          maskImage:
-            "linear-gradient(90deg, transparent 0%, transparent 34%, rgba(0,0,0,0.4) 48%, black 60%)",
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, transparent 34%, rgba(0,0,0,0.4) 48%, black 60%)",
-        }}
-      >
-        <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
-      </div>
+      <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
     </div>
   )
 }

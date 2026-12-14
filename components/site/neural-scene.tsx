@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing"
 import * as THREE from "three"
 import type { WebGLQuality } from "@/hooks/use-webgl-quality"
 
@@ -400,15 +399,15 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
     const targetMorph = THREE.MathUtils.smoothstep(p, 0.02, 0.28) * 0.85 + THREE.MathUtils.smoothstep(p, 0.28, 0.55) * 0.4
     morph.current += (targetMorph - morph.current) * 0.06
 
-    // Camera path: start framed on core, then dolly out / orbit as you scroll
+    // Camera path: core framed on the right third, whole sphere visible, soft bleed left
     const cam = state.camera
-    const camX = 0.35 + p * 0.9
-    const camY = 0.12 + Math.sin(p * Math.PI) * 0.35
-    const camZ = 3.7 - p * 1.1
+    const camX = 1.35 + p * 0.4
+    const camY = 0.1 + Math.sin(p * Math.PI) * 0.28
+    const camZ = 3.4 - p * 0.95
     cam.position.x += (camX - cam.position.x) * 0.05
     cam.position.y += (camY - cam.position.y) * 0.05
     cam.position.z += (camZ - cam.position.z) * 0.05
-    cam.lookAt(0.1, 0.05, 0)
+    cam.lookAt(1.15, 0.05, 0)
 
     if (rootRef.current) {
       rootRef.current.rotation.y = t * 0.04 + p * 1.2
@@ -443,12 +442,12 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
 
   return (
     <>
-      <ambientLight intensity={0.22} />
-      <directionalLight position={[3, 2, 4]} intensity={0.45} color="#c4b5fd" />
-      <pointLight name="key-light" position={[1.5, 1.2, 2]} intensity={1.2} color="#67e8f9" distance={8} />
+      <ambientLight intensity={0.32} />
+      <directionalLight position={[3, 2, 4]} intensity={0.55} color="#c4b5fd" />
+      <pointLight name="key-light" position={[2.4, 1.2, 2]} intensity={1.55} color="#67e8f9" distance={10} />
 
       <group ref={parallaxRef}>
-        <group ref={rootRef} position={[0.2, 0.05, 0]}>
+        <group ref={rootRef} position={[1.15, 0.05, 0]}>
           <ShaderCore animate morph={morph} />
           <NeuralNetwork nodes={graph.nodes} links={graph.links} animate morph={morph} light={light} />
           <DataFlows
@@ -461,12 +460,8 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
         </group>
       </group>
 
-      {quality === "high" && (
-        <EffectComposer multisampling={4}>
-          <Bloom intensity={1.2} luminanceThreshold={0.2} luminanceSmoothing={0.5} mipmapBlur />
-          <Vignette eskil={false} offset={0.2} darkness={0.5} />
-        </EffectComposer>
-      )}
+      {/* No EffectComposer — its opaque framebuffer created a hard rectangular seam.
+          Glow comes from emissive materials + screen blend on the canvas wrapper. */}
     </>
   )
 }
@@ -550,15 +545,20 @@ export function ExperienceCanvas({ quality, scrollProgress }: ExperienceProps) {
   return (
     <Canvas
       dpr={dpr}
-      camera={{ position: [0.35, 0.12, 3.7], fov: 42, near: 0.1, far: 40 }}
+      camera={{ position: [1.35, 0.1, 3.4], fov: 40, near: 0.1, far: 40 }}
       gl={{
         antialias: true,
         alpha: true,
+        premultipliedAlpha: false,
         powerPreference: "high-performance",
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.05,
       }}
-      style={{ background: "transparent" }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0)
+        gl.setClearAlpha(0)
+      }}
+      style={{ background: "transparent", width: "100%", height: "100%" }}
     >
       <SceneContent quality={quality} scrollProgress={scrollProgress} />
     </Canvas>
