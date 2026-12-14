@@ -4,13 +4,16 @@
 
 :root {
   --bg: #05010d;
-  --bg-elevated: #0a0618;
+  --bg-elevated: #0b0716;
   --cyan: #22d3ee;
   --magenta: #ff2d95;
   --violet: #a855f7;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --radius: 0.35rem;
+  --text: #e8edf7;
+  --muted: #a8b3c7;
+  --border: rgba(255, 255, 255, 0.12);
+  --radius: 0.25rem;
+  --section-y: clamp(4.5rem, 9vw, 7.5rem);
+  --container: 72rem;
 }
 
 body {
@@ -18,15 +21,52 @@ body {
   font-optical-sizing: auto;
   background: var(--bg);
   color: var(--text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 .font-display {
   font-family: var(--font-display), "Syne", sans-serif;
+  letter-spacing: -0.02em;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-pad {
+    padding-block: var(--section-y);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-6 text-sm font-semibold text-slate-950 shadow-[0_0_0_0_rgba(34,211,238,0)] transition duration-300 hover:opacity-90 hover:shadow-[0_0_24px_rgba(34,211,238,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05010d] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-11 items-center justify-center border border-cyan-400/45 bg-white/[0.03] px-6 text-sm font-semibold text-cyan-50 transition duration-300 hover:border-cyan-300/70 hover:bg-cyan-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05010d] active:scale-[0.98];
+  }
+
+  .surface {
+    @apply border border-white/10 bg-white/[0.02] transition duration-300;
+  }
+
+  .surface:hover {
+    @apply border-white/20 bg-white/[0.04];
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05010d];
   }
 }
 
@@ -50,6 +90,10 @@ html {
   scrollbar-color: #22d3ee rgba(5, 1, 13, 0.8);
 }
 
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: #f8fafc;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -65,17 +109,17 @@ html {
 @layer base {
   :root {
     --background: 260 50% 3%;
-    --foreground: 210 40% 96%;
+    --foreground: 214 32% 94%;
     --card: 260 40% 6%;
-    --card-foreground: 210 40% 96%;
+    --card-foreground: 214 32% 94%;
     --popover: 260 40% 6%;
-    --popover-foreground: 210 40% 96%;
+    --popover-foreground: 214 32% 94%;
     --primary: 187 92% 53%;
     --primary-foreground: 260 50% 4%;
     --secondary: 292 84% 55%;
     --secondary-foreground: 210 40% 98%;
     --muted: 260 25% 14%;
-    --muted-foreground: 215 20% 65%;
+    --muted-foreground: 215 18% 72%;
     --accent: 292 84% 55%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84% 60%;
@@ -83,12 +127,7 @@ html {
     --border: 260 20% 18%;
     --input: 260 20% 18%;
     --ring: 187 92% 53%;
-    --chart-1: 187 92% 53%;
-    --chart-2: 330 100% 59%;
-    --chart-3: 271 91% 65%;
-    --chart-4: 160 84% 39%;
-    --chart-5: 43 96% 56%;
-    --radius: 0.35rem;
+    --radius: 0.25rem;
   }
 }
 
@@ -98,5 +137,9 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  a,
+  button {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05010d];
   }
 }

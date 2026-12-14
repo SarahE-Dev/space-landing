@@ -408,9 +408,88 @@ export const testimonials = [
   },
 ]
 
+export const pricingPackages = [
+  {
+    id: "starter",
+    name: "Starter Site",
+    price: "$750",
+    pricePrefix: "Starting at",
+    description: "A clean, mobile-friendly site to get online fast.",
+    features: [
+      "1–3 pages",
+      "Mobile-friendly layout",
+      "Contact form",
+      "Hosting setup",
+      "No SEO included",
+    ],
+    addOn: {
+      name: "Basic SEO Setup",
+      price: "+$300",
+      detail: "Titles/meta, headings, Google indexing, business schema",
+    },
+    recommended: false,
+  },
+  {
+    id: "business",
+    name: "Business Site + SEO",
+    price: "$1,500",
+    pricePrefix: "Starting at",
+    description: "The most popular package for established businesses.",
+    features: [
+      "3–5 pages",
+      "Contact form",
+      "On-page SEO included",
+      "Two revision rounds",
+    ],
+    recommended: true,
+  },
+  {
+    id: "growth",
+    name: "Growth Site",
+    price: "$2,750",
+    pricePrefix: "Starting at",
+    description: "More pages and stronger SEO for growing service businesses.",
+    features: [
+      "8–12 pages",
+      "Service / area pages",
+      "Booking or quote form",
+      "Fuller SEO",
+    ],
+    recommended: false,
+  },
+  {
+    id: "site-ai",
+    name: "Site + AI Assistant",
+    price: "$3,000",
+    pricePrefix: "Starting at",
+    description:
+      "Business Site plus an AI chatbot/assistant trained on your own content.",
+    features: [
+      "Everything in Business Site + SEO",
+      "AI chatbot/assistant on your content",
+      "Larger AI, RAG, voice, or custom-app work quoted after a scoping call",
+    ],
+    recommended: false,
+  },
+]
+
+export const carePlan = {
+  id: "care",
+  name: "Care Plan",
+  price: "$75",
+  priceSuffix: "/month",
+  pricePrefix: "Starting at",
+  description: "Keep your site healthy after launch.",
+  features: ["Hosting", "Backups", "Small edits"],
+}
+
+export const pricingNote =
+  "Every project starts with a free call. Payment is 50% to start and 50% before launch."
+
 export const navItems = [
   { name: "Services", href: "#services" },
   { name: "Work", href: "#work" },
+  { name: "Pricing", href: "#pricing" },
   { name: "Process", href: "#process" },
   { name: "About", href: "#about" },
   { name: "Projects", href: "/projects" },

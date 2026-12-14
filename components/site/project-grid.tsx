@@ -10,20 +10,22 @@ export default function ProjectGrid() {
       {allProjects.map((project) => (
         <article
           key={project.id}
-          className="group border border-white/10 bg-white/[0.02] transition hover:border-cyan-400/30"
+          className="group surface overflow-hidden"
         >
-          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10">
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-slate-950/40">
             <Image
               src={project.image}
               alt={`${project.title} preview`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+              quality={80}
             />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05010d]/35 via-transparent to-transparent opacity-80" />
           </div>
-          <div className="p-5">
+          <div className="p-5 sm:p-6">
             <h2 className="font-display text-xl text-white">{project.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300/90">
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {project.description}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">

@@ -3,6 +3,7 @@ import SiteExperience from "@/components/site/site-experience"
 import Hero from "@/components/site/hero"
 import Services from "@/components/site/services"
 import CaseStudies from "@/components/site/case-studies"
+import Pricing from "@/components/site/pricing"
 import Process from "@/components/site/process"
 import About from "@/components/site/about"
 import Testimonials from "@/components/site/testimonials"
@@ -19,6 +20,7 @@ export default function HomePage() {
           <Hero />
           <Services />
           <CaseStudies />
+          <Pricing />
           <Process />
           <About />
           <Testimonials />

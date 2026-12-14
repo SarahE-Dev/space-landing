@@ -100,7 +100,7 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
   }
 
   const fieldClass =
-    "w-full border border-white/15 bg-white/5 px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/60"
+    "w-full border border-white/15 bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/60 focus:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/40"
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -224,7 +224,7 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
           <Button
             type="submit"
             disabled={status.type === "loading"}
-            className="h-12 w-full rounded-md bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-sm font-semibold text-slate-950 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-8"
+            className="btn-primary h-12 w-full rounded-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-8"
           >
             {status.type === "loading" ? (
               <span className="inline-flex items-center gap-2">

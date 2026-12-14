@@ -46,7 +46,7 @@ export default function Hero() {
       {showFallback && (
         <div
           className={`pointer-events-none absolute inset-y-0 right-0 z-0 ${
-            isMobile ? "left-0 opacity-45" : "left-[38%] opacity-90"
+            isMobile ? "left-0 opacity-55" : "left-[38%] opacity-90"
           }`}
         >
           <ExperienceFallback />
@@ -56,14 +56,14 @@ export default function Hero() {
       {isMobile && (
         <div
           aria-hidden
-          className="absolute inset-0 z-[1] bg-gradient-to-b from-[#05010d]/75 via-[#05010d]/88 to-[#05010d]"
+          className="absolute inset-0 z-[1] bg-gradient-to-b from-[#05010d]/55 via-[#05010d]/72 to-[#05010d]/92"
         />
       )}
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-center px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         <div className="max-w-xl lg:max-w-2xl">
           <motion.p
-            className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -83,7 +83,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-slate-300/90 sm:text-lg"
+            className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-slate-300 sm:text-lg"
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -91,7 +91,7 @@ export default function Hero() {
             {siteConfig.supporting}
           </motion.p>
           <motion.p
-            className="mt-3 text-sm uppercase tracking-[0.22em] text-cyan-300/70"
+            className="mt-3 text-sm uppercase tracking-[0.22em] text-cyan-300/80"
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.28 }}
@@ -100,21 +100,18 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.28 }}
           >
             <Link
               href="#contact"
-              className="inline-flex h-12 items-center justify-center rounded-md bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-6 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.28)] transition hover:opacity-90"
+              className="btn-primary h-12 shadow-[0_0_28px_rgba(34,211,238,0.28)]"
             >
               Book a call
             </Link>
-            <Link
-              href="#work"
-              className="inline-flex h-12 items-center justify-center rounded-md border border-cyan-400/40 bg-white/5 px-6 text-sm font-semibold text-cyan-100 backdrop-blur-sm transition hover:border-cyan-300/70 hover:bg-white/10"
-            >
+            <Link href="#work" className="btn-secondary h-12">
               See featured work
             </Link>
           </motion.div>

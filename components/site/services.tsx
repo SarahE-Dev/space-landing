@@ -16,7 +16,7 @@ export default function Services() {
   const reducedMotion = usePrefersReducedMotion()
 
   return (
-    <section id="services" className="relative z-10 bg-[#05010d] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="services" className="relative z-10 bg-[#05010d] section-pad px-4 sm:px-6 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent to-[#05010d]"
@@ -29,28 +29,32 @@ export default function Services() {
           description="Clear offers for owners who need a reliable technical partner—not a resume dump."
         />
 
-        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">
           {services.map((service, index) => (
             <motion.div
               key={service.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="relative border-t border-cyan-400/30 pt-6"
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="relative border-t border-cyan-400/30 pt-7 transition duration-300 hover:border-cyan-300/50"
             >
               <ServiceAccent
                 color={accentColors[service.id as keyof typeof accentColors] ?? "#22d3ee"}
-                className="mb-4"
+                className="mb-5"
               />
-              <h3 className="font-display text-xl text-white">{service.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300/90 sm:text-base">
+              <h3 className="font-display text-xl text-white md:text-[1.35rem]">
+                {service.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 {service.description}
               </p>
-              <ul className="mt-5 space-y-2">
+              <ul className="mt-6 space-y-2.5">
                 {service.outcomes.map((item) => (
-                  <li key={item} className="text-sm text-cyan-100/70">
-                    <span className="mr-2 text-fuchsia-400">/</span>
+                  <li key={item} className="text-sm text-slate-300/90">
+                    <span className="mr-2 text-fuchsia-400" aria-hidden>
+                      /
+                    </span>
                     {item}
                   </li>
                 ))}

@@ -11,7 +11,7 @@ export default function About() {
   const reducedMotion = usePrefersReducedMotion()
 
   return (
-    <section id="about" className="relative z-10 bg-[#05010d] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="about" className="relative z-10 bg-[#05010d] section-pad px-4 sm:px-6 lg:px-8">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,_rgba(34,211,238,0.06),_transparent_45%)]" />
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
@@ -20,7 +20,7 @@ export default function About() {
               eyebrow="About"
               title={aboutContent.headline}
             />
-            <div className="space-y-4 text-base leading-relaxed text-slate-300/90">
+            <div className="space-y-4 text-base leading-relaxed text-slate-300">
               {aboutContent.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
@@ -32,7 +32,7 @@ export default function About() {
               <Link
                 href={siteConfig.resumePath}
                 download
-                className="inline-flex items-center gap-2 border border-cyan-400/40 px-4 py-2.5 text-sm font-medium text-cyan-100 transition hover:bg-cyan-400/10"
+                className="btn-secondary gap-2"
               >
                 <Download className="h-4 w-4" />
                 Download resume

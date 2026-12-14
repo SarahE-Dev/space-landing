@@ -13,7 +13,7 @@ export default function CaseStudies() {
   const reducedMotion = usePrefersReducedMotion()
 
   return (
-    <section id="work" className="relative z-10 bg-[#05010d] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="work" className="relative z-10 bg-[#05010d] section-pad px-4 sm:px-6 lg:px-8">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(255,45,149,0.07),_transparent_50%)]" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
@@ -35,17 +35,17 @@ export default function CaseStudies() {
               }`}
             >
               <CaseStudyRibbon />
-              <div className="relative aspect-[16/10] overflow-hidden border border-white/10 bg-slate-950/40">
+              <div className="relative aspect-[16/10] overflow-hidden border border-white/12 bg-slate-950/50 shadow-[0_0_40px_rgba(34,211,238,0.04)] ring-1 ring-inset ring-white/[0.04]">
                 <Image
                   src={study.image}
                   alt={`${study.title} preview`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top"
+                  className="object-cover object-top transition duration-500 hover:scale-[1.02]"
                   loading="lazy"
-                  quality={70}
+                  quality={82}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05010d]/70 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05010d]/50 via-transparent to-transparent" />
               </div>
 
               <div>
@@ -63,15 +63,15 @@ export default function CaseStudies() {
                 <dl className="mt-6 space-y-4 text-sm leading-relaxed sm:text-base">
                   <div>
                     <dt className="font-medium text-cyan-300">Problem</dt>
-                    <dd className="mt-1 text-slate-300/90">{study.problem}</dd>
+                    <dd className="mt-1 text-slate-300">{study.problem}</dd>
                   </div>
                   <div>
                     <dt className="font-medium text-cyan-300">What I built</dt>
-                    <dd className="mt-1 text-slate-300/90">{study.built}</dd>
+                    <dd className="mt-1 text-slate-300">{study.built}</dd>
                   </div>
                   <div>
                     <dt className="font-medium text-cyan-300">Result</dt>
-                    <dd className="mt-1 text-slate-300/90">{study.result}</dd>
+                    <dd className="mt-1 text-slate-300">{study.result}</dd>
                   </div>
                 </dl>
 
@@ -118,10 +118,7 @@ export default function CaseStudies() {
         </div>
 
         <div className="mt-14 text-center">
-          <Link
-            href="/projects"
-            className="inline-flex items-center justify-center border border-white/15 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-200"
-          >
+          <Link href="/projects" className="btn-secondary">
             View all projects
           </Link>
         </div>
