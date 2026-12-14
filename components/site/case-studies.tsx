@@ -29,19 +29,19 @@ export default function CaseStudies() {
               initial={reducedMotion ? false : { opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.6, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
               className={`relative grid items-center gap-8 lg:grid-cols-2 ${
                 index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
               }`}
             >
               <CaseStudyRibbon />
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] border border-white/[0.12] bg-slate-950/50">
+              <div className="group/media relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] border border-white/[0.12] bg-slate-950/50 transition duration-300 hover:border-cyan-400/25 hover:shadow-[0_16px_40px_rgba(34,211,238,0.08)]">
                 <Image
                   src={study.image}
                   alt={`${study.title} preview`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top"
+                  className="object-cover object-top transition duration-500 group-hover/media:scale-[1.015]"
                   loading="lazy"
                   quality={90}
                 />

@@ -7,6 +7,8 @@ import { useMediaQuery } from "@/hooks/use-media-query"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { ExperienceFallback } from "./site-experience"
 
+const easeOut = [0.22, 1, 0.36, 1] as const
+
 export default function Hero() {
   const isMobile = useMediaQuery("(max-width: 767px)")
   const reducedMotion = usePrefersReducedMotion()
@@ -64,9 +66,9 @@ export default function Hero() {
         <div className="max-w-xl lg:max-w-[50%]">
           <motion.p
             className="font-display text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-7xl"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.85, ease: easeOut }}
           >
             <span className="bg-gradient-to-r from-cyan-200 via-white to-fuchsia-200 bg-clip-text text-transparent">
               {siteConfig.name}
@@ -75,9 +77,9 @@ export default function Hero() {
 
           <motion.h1
             className="mt-5 max-w-xl text-balance text-xl font-medium leading-snug tracking-tight text-slate-50 sm:text-2xl md:text-3xl"
-            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: easeOut }}
           >
             {siteConfig.tagline}
           </motion.h1>
@@ -86,7 +88,7 @@ export default function Hero() {
             className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-slate-300 sm:text-lg"
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: easeOut }}
           >
             {siteConfig.supporting}
           </motion.p>
@@ -94,7 +96,7 @@ export default function Hero() {
             className="mt-3 text-sm font-medium uppercase tracking-[0.18em] text-cyan-300"
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
+            transition={{ duration: 0.55, delay: 0.3 }}
           >
             Based in {siteConfig.location}
           </motion.p>
@@ -103,7 +105,7 @@ export default function Hero() {
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.28 }}
+            transition={{ duration: 0.7, delay: 0.36, ease: easeOut }}
           >
             <Link href="#contact" className="btn-primary h-12">
               Book a call

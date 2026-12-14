@@ -20,16 +20,16 @@ export default function Pricing() {
           {pricingPackages.map((pkg) => (
             <div key={pkg.id} className="h-full min-h-0 self-stretch">
               <article
-                className={`group relative flex h-full min-h-full flex-col rounded-[var(--radius)] border p-6 transition duration-200 ${
+                className={`group relative flex h-full min-h-full flex-col rounded-[var(--radius)] border p-6 transition duration-300 will-change-transform ${
                   pkg.recommended
-                    ? "border-cyan-400/45 bg-gradient-to-b from-cyan-500/[0.08] to-fuchsia-500/[0.05]"
-                    : "border-white/[0.12] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.035]"
+                    ? "border-cyan-400/45 bg-gradient-to-b from-cyan-500/[0.08] to-fuchsia-500/[0.05] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(34,211,238,0.12)]"
+                    : "border-white/[0.12] bg-white/[0.02] hover:-translate-y-1 hover:border-cyan-400/25 hover:bg-white/[0.035] hover:shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
                 }`}
               >
                 {/* Reserved badge row: identical height on every card; badge never shifts tops */}
                 <div className="mb-3 flex h-7 shrink-0 items-center">
                   {pkg.recommended ? (
-                    <span className="rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-950">
+                    <span className="rounded-[var(--radius-xs)] bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-950">
                       Most popular
                     </span>
                   ) : null}

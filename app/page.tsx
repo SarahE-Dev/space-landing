@@ -1,5 +1,6 @@
 import SiteNav from "@/components/site/site-nav"
 import SiteExperience from "@/components/site/site-experience"
+import AmbientGrid from "@/components/site/ambient-grid"
 import Hero from "@/components/site/hero"
 import Services from "@/components/site/services"
 import CaseStudies from "@/components/site/case-studies"
@@ -13,6 +14,7 @@ import SiteFooter from "@/components/site/site-footer"
 export default function HomePage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#05010d] text-slate-100">
+      <AmbientGrid />
       <SiteExperience />
       <div className="relative z-10 isolate">
         <SiteNav />

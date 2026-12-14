@@ -65,7 +65,7 @@ export default function SiteNav() {
               key={item.name}
               href={resolveHref(item.href)}
               onClick={() => handleNav(item.href)}
-              className="rounded-full px-3 py-2 text-[13px] font-medium tracking-tight text-slate-300 transition hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:text-cyan-200"
+              className="rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-medium tracking-tight text-slate-300 transition hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:text-cyan-200"
             >
               {item.name}
             </Link>
@@ -77,7 +77,7 @@ export default function SiteNav() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.14] text-white transition hover:border-cyan-400/40 hover:bg-white/5 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-white/[0.14] text-white transition hover:border-cyan-400/40 hover:bg-white/5 lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}

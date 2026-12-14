@@ -160,17 +160,21 @@ const coreFragment = /* glsl */ `
   void main() {
     vec3 normal = normalize(vNormal);
     vec3 viewDir = normalize(vViewPosition);
-    float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.4);
+    float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.55);
 
-    float n = noise(normal * 3.2 + vec3(uTime * 0.35, uTime * 0.22, uMorph));
-    float pulse = 0.55 + 0.45 * sin(uTime * 1.6 + n * 6.2831);
+    float n = noise(normal * 3.6 + vec3(uTime * 0.42, uTime * 0.26, uMorph));
+    float n2 = noise(normal * 7.5 - vec3(uTime * 0.18, uMorph, uTime * 0.31));
+    float pulse = 0.58 + 0.42 * sin(uTime * 1.45 + n * 6.2831);
+    float bands = smoothstep(0.35, 0.75, fract(n2 * 2.4 + uTime * 0.22));
+    float energy = smoothstep(0.55, 0.95, fresnel) * (0.35 + bands * 0.65);
 
-    vec3 color = mix(uColorCore, uColorRim, fresnel);
-    color += uColorRim * fresnel * (0.55 + uMorph * 0.35);
-    color += vec3(0.12, 0.28, 0.34) * n * pulse;
-    color *= 0.92 + pulse * 0.12;
+    vec3 color = mix(uColorCore, uColorRim, fresnel * 0.85 + n * 0.15);
+    color += uColorRim * fresnel * (0.45 + uMorph * 0.4);
+    color += vec3(0.14, 0.32, 0.38) * n * pulse;
+    color += vec3(0.55, 0.85, 0.95) * energy * 0.55;
+    color *= 0.9 + pulse * 0.14;
 
-    float alpha = 0.88 + fresnel * 0.1;
+    float alpha = 0.86 + fresnel * 0.12 + energy * 0.06;
     gl_FragColor = vec4(color, alpha);
   }
 `
@@ -222,10 +226,10 @@ function ShaderCore({
 
   return (
     <group ref={groupRef}>
-      {/* Soft bloom sprites: restrained, not overpowering */}
-      <GlowSprite color="#7dd3e8" scale={2.6} opacity={0.38} />
-      <GlowSprite color="#d484b5" scale={2.1} opacity={0.28} />
-      <GlowSprite color="#e8f7fc" scale={1.05} opacity={0.5} />
+      {/* Soft bloom sprites: luminous but controlled */}
+      <GlowSprite color="#7dd3e8" scale={2.85} opacity={0.42} />
+      <GlowSprite color="#d484b5" scale={2.25} opacity={0.3} />
+      <GlowSprite color="#e8f7fc" scale={1.15} opacity={0.55} />
 
       <mesh ref={shellRef}>
         <sphereGeometry args={[0.9, 48, 48]} />
@@ -301,47 +305,60 @@ function NeuralNetwork({
   light: boolean
 }) {
   const nodesRef = useRef<THREE.Group>(null)
+  const tubesRef = useRef<THREE.Group>(null)
   const tubes = useMemo(
     () =>
       links.map((link, i) => ({
         geometry: new THREE.TubeGeometry(
           link.curve,
-          light ? 14 : 24,
-          light ? 0.0022 : 0.0028,
+          light ? 14 : 28,
+          light ? 0.0022 : 0.0026,
           4,
           false
         ),
         color: i % 2 === 0 ? "#6ec4d4" : "#c48eae",
-        opacity: 0.28 + (i % 3) * 0.08,
+        opacity: 0.26 + (i % 3) * 0.08,
       })),
     [links, light]
   )
 
   useFrame((state) => {
-    if (!animate || !nodesRef.current) return
+    if (!animate) return
     const t = state.clock.getElapsedTime()
     const m = morph.current
-    nodesRef.current.children.forEach((child, i) => {
-      const node = nodes[i]
-      if (!node || !(child instanceof THREE.Mesh)) return
-      const pulse = 1 + Math.sin(t * node.speed + node.phase) * (0.08 + m * 0.06)
-      child.scale.setScalar(pulse)
-    })
+    if (nodesRef.current) {
+      nodesRef.current.children.forEach((child, i) => {
+        const node = nodes[i]
+        if (!node || !(child instanceof THREE.Mesh)) return
+        const pulse = 1 + Math.sin(t * node.speed + node.phase) * (0.1 + m * 0.08)
+        child.scale.setScalar(pulse)
+      })
+    }
+    if (tubesRef.current) {
+      tubesRef.current.children.forEach((child, i) => {
+        if (!(child instanceof THREE.Mesh)) return
+        const mat = child.material as THREE.MeshBasicMaterial
+        const base = tubes[i]?.opacity ?? 0.3
+        mat.opacity = base * (0.75 + 0.25 * Math.sin(t * 1.8 + i * 0.7))
+      })
+    }
   })
 
   return (
     <group>
-      {tubes.map((tube, i) => (
-        <mesh key={i} geometry={tube.geometry}>
-          <meshBasicMaterial
-            color={tube.color}
-            transparent
-            opacity={tube.opacity}
-            depthWrite={false}
-            toneMapped={false}
-          />
-        </mesh>
-      ))}
+      <group ref={tubesRef}>
+        {tubes.map((tube, i) => (
+          <mesh key={i} geometry={tube.geometry}>
+            <meshBasicMaterial
+              color={tube.color}
+              transparent
+              opacity={tube.opacity}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
       <group ref={nodesRef}>
         {nodes.map((node, i) => (
           <mesh key={i} position={node.position}>
@@ -370,48 +387,91 @@ function DataFlows({
   morph: React.MutableRefObject<number>
   count: number
 }) {
-  const pointsRef = useRef<THREE.Points>(null)
-  const { positions, meta } = useMemo(() => {
+  const fineRef = useRef<THREE.Points>(null)
+  const pulseRef = useRef<THREE.Points>(null)
+  const pulseCount = Math.max(8, Math.floor(count / 3))
+  const { positions, meta, pulsePositions, pulseMeta } = useMemo(() => {
     const positions = new Float32Array(count * 3)
     const meta = Array.from({ length: count }, (_, i) => ({
       linkIndex: i % Math.max(links.length, 1),
       offset: (i * 0.17) % 1,
-      speed: 0.1 + (i % 6) * 0.03,
+      speed: 0.12 + (i % 6) * 0.035,
     }))
-    return { positions, meta }
-  }, [count, links.length])
+    const pulsePositions = new Float32Array(pulseCount * 3)
+    const pulseMeta = Array.from({ length: pulseCount }, (_, i) => ({
+      linkIndex: (i * 3) % Math.max(links.length, 1),
+      offset: (i * 0.29) % 1,
+      speed: 0.08 + (i % 4) * 0.02,
+    }))
+    return { positions, meta, pulsePositions, pulseMeta }
+  }, [count, links.length, pulseCount])
 
   useFrame((state) => {
-    if (!animate || !pointsRef.current || links.length === 0) return
+    if (!animate || links.length === 0) return
     const t = state.clock.getElapsedTime()
-    const attr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute
-    const boost = 1 + morph.current * 0.8
-    for (let i = 0; i < count; i++) {
-      const m = meta[i]
-      const link = links[m.linkIndex]
-      if (!link) continue
-      const u = (m.offset + t * m.speed * boost) % 1
-      const p = link.curve.getPoint(u)
-      attr.setXYZ(i, p.x, p.y, p.z)
+    const boost = 1 + morph.current * 0.9
+    if (fineRef.current) {
+      const attr = fineRef.current.geometry.attributes.position as THREE.BufferAttribute
+      for (let i = 0; i < count; i++) {
+        const m = meta[i]
+        const link = links[m.linkIndex]
+        if (!link) continue
+        const u = (m.offset + t * m.speed * boost) % 1
+        const p = link.curve.getPoint(u)
+        attr.setXYZ(i, p.x, p.y, p.z)
+      }
+      attr.needsUpdate = true
     }
-    attr.needsUpdate = true
+    if (pulseRef.current) {
+      const attr = pulseRef.current.geometry.attributes.position as THREE.BufferAttribute
+      for (let i = 0; i < pulseCount; i++) {
+        const m = pulseMeta[i]
+        const link = links[m.linkIndex]
+        if (!link) continue
+        const u = (m.offset + t * m.speed * boost) % 1
+        const p = link.curve.getPoint(u)
+        attr.setXYZ(i, p.x, p.y, p.z)
+      }
+      attr.needsUpdate = true
+    }
   })
 
   return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.028}
-        color="#c5e8f0"
-        transparent
-        opacity={0.75}
-        sizeAttenuation
-        depthWrite={false}
-        toneMapped={false}
-      />
-    </points>
+    <group>
+      <points ref={fineRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.024}
+          color="#c5e8f0"
+          transparent
+          opacity={0.7}
+          sizeAttenuation
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </points>
+      <points ref={pulseRef}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[pulsePositions, 3]}
+            count={pulseCount}
+          />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.055}
+          color="#e8f7fc"
+          transparent
+          opacity={0.85}
+          sizeAttenuation
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          toneMapped={false}
+        />
+      </points>
+    </group>
   )
 }
 
@@ -492,19 +552,22 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
     cam.lookAt(0.08, 0.03, 0)
 
     if (rootRef.current) {
-      rootRef.current.rotation.y = t * 0.035 + p * 0.9
-      rootRef.current.rotation.x = Math.sin(t * 0.18) * 0.04 + p * 0.18
+      rootRef.current.rotation.y = t * 0.045 + p * 0.9
+      rootRef.current.rotation.x = Math.sin(t * 0.22) * 0.05 + p * 0.18
+      rootRef.current.rotation.z = Math.sin(t * 0.15) * 0.02
       const fade = 1 - THREE.MathUtils.smoothstep(p, 0.62, 0.9)
-      rootRef.current.scale.setScalar(1 + morph.current * 0.1)
+      rootRef.current.scale.setScalar(1 + morph.current * 0.1 + Math.sin(t * 0.9) * 0.012)
       rootRef.current.visible = fade > 0.05
       rootRef.current.position.z = -p * 0.7
     }
 
     if (parallaxRef.current) {
-      const tx = pointer.current.x * (0.12 + morph.current * 0.06)
-      const ty = pointer.current.y * 0.07
-      parallaxRef.current.rotation.y += (tx - parallaxRef.current.rotation.y) * 0.05
-      parallaxRef.current.rotation.x += (-ty - parallaxRef.current.rotation.x) * 0.05
+      const tx = pointer.current.x * (0.18 + morph.current * 0.08)
+      const ty = pointer.current.y * 0.1
+      parallaxRef.current.rotation.y += (tx - parallaxRef.current.rotation.y) * 0.07
+      parallaxRef.current.rotation.x += (-ty - parallaxRef.current.rotation.x) * 0.07
+      parallaxRef.current.position.x += (pointer.current.x * 0.08 - parallaxRef.current.position.x) * 0.05
+      parallaxRef.current.position.y += (-pointer.current.y * 0.05 - parallaxRef.current.position.y) * 0.05
     }
 
     const key = state.scene.getObjectByName("key-light") as THREE.PointLight | undefined
@@ -529,9 +592,9 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
             links={graph.links}
             animate
             morph={morph}
-            count={light ? 22 : 40}
+            count={light ? 28 : 52}
           />
-          <DriftField count={light ? 30 : 55} animate />
+          <DriftField count={light ? 36 : 70} animate />
         </group>
       </group>
     </>
