@@ -11,8 +11,8 @@ const ExperienceCanvas = dynamic(
 )
 
 /**
- * Fixed page-wide 3D layer for desktop — always BEHIND content (z-0).
- * Fades as you leave the hero so case studies stay readable.
+ * Fixed hero 3D layer for desktop — behind content (z-0).
+ * Fully fades out before Services/Work so body copy stays clean.
  */
 export default function SiteExperience() {
   const quality = useWebGLQuality()
@@ -25,13 +25,11 @@ export default function SiteExperience() {
     const update = () => {
       frame = 0
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      const p = Math.min(1, Math.max(0, window.scrollY / max))
-      scrollProgress.current = p
+      scrollProgress.current = Math.min(1, Math.max(0, window.scrollY / max))
 
-      // Strong in hero, soft through services, mostly gone by case studies
-      const hero = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.85))
-      const soft = Math.max(0, 1 - (window.scrollY - window.innerHeight * 0.5) / (window.innerHeight * 1.2))
-      setOpacity(Math.min(1, hero * 0.35 + soft * 0.65))
+      // Visible only through the hero. Gone by ~70% of first viewport.
+      const t = window.scrollY / Math.max(1, window.innerHeight * 0.7)
+      setOpacity(Math.max(0, 1 - t))
     }
     const onScroll = () => {
       if (frame) return
@@ -48,20 +46,22 @@ export default function SiteExperience() {
   }, [quality])
 
   if (quality === "none") return null
+  // Unmount when fully faded to free GPU and guarantee no bleed-through
+  if (opacity <= 0.02) return null
 
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 hidden md:block"
-      style={{ opacity, transition: "opacity 120ms linear" }}
+      style={{ opacity, transition: "opacity 100ms linear" }}
     >
       <div
         className="absolute inset-0"
         style={{
           maskImage:
-            "linear-gradient(90deg, transparent 0%, transparent 30%, rgba(0,0,0,0.45) 44%, black 56%)",
+            "linear-gradient(90deg, transparent 0%, transparent 34%, rgba(0,0,0,0.4) 48%, black 60%)",
           WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, transparent 30%, rgba(0,0,0,0.45) 44%, black 56%)",
+            "linear-gradient(90deg, transparent 0%, transparent 34%, rgba(0,0,0,0.4) 48%, black 60%)",
         }}
       >
         <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
