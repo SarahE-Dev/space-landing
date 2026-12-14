@@ -81,7 +81,7 @@ function buildGraph(count: number) {
     const theta = Math.acos(1 - (2 * (i + 0.5)) / count)
     const phi = Math.PI * (1 + Math.sqrt(5)) * i
     const shell = i % 3
-    // Compact radius — keeps streams near the core, out of the text column
+    // Compact radius: keeps streams near the core, out of the text column
     const radius = (0.95 + (i % 7) * 0.035) * (shell === 0 ? 0.62 : shell === 1 ? 0.88 : 1.05)
     let x = radius * Math.sin(theta) * Math.cos(phi)
     const y = radius * Math.cos(theta) * 0.72
@@ -222,7 +222,7 @@ function ShaderCore({
 
   return (
     <group ref={groupRef}>
-      {/* Soft bloom sprites — restrained, not overpowering */}
+      {/* Soft bloom sprites: restrained, not overpowering */}
       <GlowSprite color="#7dd3e8" scale={2.6} opacity={0.38} />
       <GlowSprite color="#d484b5" scale={2.1} opacity={0.28} />
       <GlowSprite color="#e8f7fc" scale={1.05} opacity={0.5} />
@@ -481,7 +481,7 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
       THREE.MathUtils.smoothstep(p, 0.28, 0.55) * 0.4
     morph.current += (targetMorph - morph.current) * 0.06
 
-    // Core centered in the right-panel canvas (~70–75% of page width)
+    // Core centered in the right-panel canvas (~70-75% of page width)
     const cam = state.camera
     const camX = 0.12 + p * 0.25
     const camY = 0.06 + Math.sin(p * Math.PI) * 0.18

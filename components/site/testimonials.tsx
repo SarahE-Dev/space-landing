@@ -17,7 +17,7 @@ export default function Testimonials() {
         <SectionHeading
           eyebrow="Testimonials"
           title="What clients say"
-          description="Placeholders until Sarah confirms real quotes—nothing here is invented as fact."
+          description="Placeholders until Sarah confirms real quotes. Nothing here is invented as fact."
         />
 
         <div className="grid gap-5 md:grid-cols-3">

@@ -7,9 +7,9 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 export type WebGLQuality = "high" | "low" | "none"
 
 /**
- * high  — desktop, motion OK, capable GPU → full scene + bloom
- * low   — tablet / constrained → lighter scene, no bloom, DPR capped
- * none  — mobile, reduced-motion, or Save-Data → static fallback only
+ * high  : desktop, motion OK, capable GPU → full scene + bloom
+ * low   : tablet / constrained → lighter scene, no bloom, DPR capped
+ * none  : mobile, reduced-motion, or Save-Data → static fallback only
  */
 export function useWebGLQuality(): WebGLQuality {
   const reducedMotion = usePrefersReducedMotion()
@@ -35,7 +35,7 @@ export function useWebGLQuality(): WebGLQuality {
 
     const cores = navigator.hardwareConcurrency || 8
     const memory = nav.deviceMemory ?? 8
-    // Only drop to low on clearly weak devices or narrow tablets — 4-core VMs still get high
+    // Only drop to low on clearly weak devices or narrow tablets. 4-core VMs still get high
     const constrained = cores <= 2 || memory <= 2 || isNarrow
 
     setTier(constrained ? "low" : "high")

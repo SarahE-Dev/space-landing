@@ -4,14 +4,14 @@ These items are intentionally marked and were **not invented** as facts.
 
 ## Testimonials
 - All three homepage testimonial quotes, names, and roles  
-  (`[TESTIMONIAL - confirm with Sarah…]`, `[CLIENT NAME…]`, `[ROLE / COMPANY…]`)  
+  (`[TESTIMONIAL: confirm with Sarah…]`, `[CLIENT NAME…]`, `[ROLE / COMPANY…]`)  
   Source note: neither the live site nor the draft portfolio included real testimonials.
 
 ## Result metrics (case studies)
-- Frankie: `[MEASURED IMPACT METRIC - confirm with Sarah if any]`
-- HRPR: `[MEASURED IMPACT METRIC - confirm with Sarah if any]`
-- FCF Application Portal: `[MEASURED IMPACT METRIC - confirm with Sarah if any]`
-- We’ve Got Trailers website: `[TRAFFIC / LEAD METRIC - confirm with Sarah if any]`
+- Frankie: `[MEASURED IMPACT METRIC: confirm with Sarah if any]`
+- HRPR: `[MEASURED IMPACT METRIC: confirm with Sarah if any]`
+- FCF Application Portal: `[MEASURED IMPACT METRIC: confirm with Sarah if any]`
+- We’ve Got Trailers website: `[TRAFFIC / LEAD METRIC: confirm with Sarah if any]`
 
 Qualitative outcomes already shown (beta rollout design, Bedrock migration, Monday.com sync, launched request flow) come from Sarah’s draft copy. The draft also states dashboard screenshots may use fictional demonstration data and that displayed figures are not claims of measured impact.
 

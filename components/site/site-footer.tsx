@@ -19,7 +19,7 @@ export default function SiteFooter() {
           <div>
             <p className="font-display text-xl text-white">{siteConfig.name}</p>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
-              Freelance websites, web apps &amp; AI solutions — based in {siteConfig.location}.
+              Freelance websites, web apps, and AI solutions, based in {siteConfig.location}.
             </p>
           </div>
 

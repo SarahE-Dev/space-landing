@@ -19,7 +19,7 @@ export default function CaseStudies() {
         <SectionHeading
           eyebrow="Featured work"
           title="Case studies in plain language"
-          description="Problem, what I built, and the result—focused on the strongest AI and product builds."
+          description="Problem, what I built, and the result, focused on the strongest AI and product builds."
         />
 
         <div className="space-y-16 md:space-y-20">

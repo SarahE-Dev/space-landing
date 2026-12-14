@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-/** Normalized page scroll progress 0–1 */
+/** Normalized page scroll progress 0-1 */
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0)
 

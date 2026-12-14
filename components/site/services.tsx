@@ -26,7 +26,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="Services"
           title="What I build for businesses"
-          description="Clear offers for owners who need a reliable technical partner—not a resume dump."
+          description="Clear offers for owners who need a reliable technical partner, not a resume dump."
         />
 
         <div className="grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">

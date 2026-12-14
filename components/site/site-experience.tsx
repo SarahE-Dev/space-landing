@@ -11,7 +11,7 @@ const ExperienceCanvas = dynamic(
 )
 
 /**
- * Fixed hero 3D — right half only so the core sits ~70–75% across the page.
+ * Fixed hero 3D: right half only so the core sits ~70-75% across the page.
  * Soft left fade (painted overlay) keeps seam-free blending into the text column.
  */
 export default function SiteExperience() {
@@ -56,7 +56,7 @@ export default function SiteExperience() {
       <div className="absolute inset-0">
         <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
       </div>
-      {/* Soft dissolve into the text column — no hard panel edge */}
+      {/* Soft dissolve into the text column: no hard panel edge */}
       <div
         className="absolute inset-y-0 left-0 z-[1] w-[48%] max-w-[280px]"
         style={{

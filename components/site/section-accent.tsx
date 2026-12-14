@@ -63,7 +63,7 @@ function AccentFallback({ color, className }: { color: string; className?: strin
   )
 }
 
-/** Tiny animated orb — WebGL only on high-quality desktop; CSS otherwise. */
+/** Tiny animated orb: WebGL only on high-quality desktop; CSS otherwise. */
 export function ServiceAccent({
   color = "#22d3ee",
   className = "",

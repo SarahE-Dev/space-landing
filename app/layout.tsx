@@ -17,7 +17,7 @@ const sora = Sora({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — AI-focused freelance engineer`,
+    default: `${siteConfig.name}: AI-focused freelance engineer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.metaDescription,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} — AI-focused freelance engineer`,
+    title: `${siteConfig.name}: AI-focused freelance engineer`,
     description: siteConfig.metaDescription,
     siteName: siteConfig.name,
     images: [
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — AI-focused freelance engineer`,
+    title: `${siteConfig.name}: AI-focused freelance engineer`,
     description: siteConfig.metaDescription,
     creator: siteConfig.twitter,
     images: ["/og-image.jpg"],
@@ -103,7 +103,7 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.url}/#service`,
-      name: `${siteConfig.name} — Freelance Engineering`,
+      name: `${siteConfig.name} Freelance Engineering`,
       url: siteConfig.url,
       image: `${siteConfig.url}/og-image.jpg`,
       description: siteConfig.metaDescription,

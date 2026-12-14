@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/content"
 export const metadata: Metadata = {
   title: `Projects | ${siteConfig.name}`,
   description:
-    "Selected websites, web apps, and AI/ML projects by Sarah Eatherly—including Bloom Housing, BlueZack, Neon Link, and more.",
+    "Selected websites, web apps, and AI/ML projects by Sarah Eatherly, including Bloom Housing, BlueZack, Neon Link, and more.",
   alternates: {
     canonical: `${siteConfig.url}/projects`,
   },

@@ -26,7 +26,7 @@ export default function Pricing() {
                     : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
                 }`}
               >
-                {/* Reserved badge row — identical height on every card; badge never shifts tops */}
+                {/* Reserved badge row: identical height on every card; badge never shifts tops */}
                 <div className="mb-3 flex h-7 shrink-0 items-center">
                   {pkg.recommended ? (
                     <span className="rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-950">

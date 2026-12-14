@@ -19,7 +19,7 @@ export default function Hero() {
       className="relative isolate min-h-[100svh] overflow-hidden pt-20"
     >
       {/*
-        Atmosphere — left text column stays opaque; right stays transparent so
+        Atmosphere: left text column stays opaque; right stays transparent so
         the fixed right-panel WebGL (z-0) shows through without a hard seam.
       */}
       <div
@@ -40,7 +40,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Mobile/reduced-motion art: bottom-right only — clear of copy + CTAs */}
+      {/* Mobile/reduced-motion art: bottom-right only, clear of copy + CTAs */}
       {showFallback && (
         <div
           className={`pointer-events-none absolute z-0 ${

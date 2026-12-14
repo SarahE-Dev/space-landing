@@ -10,9 +10,9 @@ export const siteConfig = {
   tagline:
     "I build websites, applications, and AI systems that help people learn, work, and manage their businesses.",
   supporting:
-    "Freelance AI & software engineer—voice assistants, RAG systems, education platforms, and polished full-stack products from prototype to production.",
+    "Freelance AI and software engineer building voice assistants, RAG systems, education platforms, and polished full-stack products from prototype to production.",
   metaDescription:
-    "Sarah Eatherly is a Tennessee-based freelance engineer building websites, web apps, and AI systems—voice assistants, RAG, education platforms, and workflow automation.",
+    "Sarah Eatherly is a Tennessee-based freelance engineer building websites, web apps, and AI systems: voice assistants, RAG, education platforms, and workflow automation.",
 }
 
 export const services = [
@@ -27,14 +27,14 @@ export const services = [
     id: "web-apps",
     title: "Web applications",
     description:
-      "Full-stack products for operations, education, and admissions—dashboards, portals, and workflow tools teams actually use.",
+      "Full-stack products for operations, education, and admissions: dashboards, portals, and workflow tools teams actually use.",
     outcomes: ["Portals & dashboards", "Ops platforms", "Education / cohort tools"],
   },
   {
     id: "ai",
     title: "AI assistants & automation",
     description:
-      "Voice and chat systems with retrieval, tool orchestration, evaluation, and deployment—wired into real business workflows.",
+      "Voice and chat systems with retrieval, tool orchestration, evaluation, and deployment, wired into real business workflows.",
     outcomes: ["Voice AI & interview coaching", "RAG / knowledge assistants", "AI grading & automation"],
   },
 ]
@@ -50,7 +50,7 @@ export const processSteps = [
     step: "02",
     title: "Prototype",
     description:
-      "Ship a focused prototype fast—so you can click through the experience and course-correct early.",
+      "Ship a focused prototype fast, so you can click through the experience and course-correct early.",
   },
   {
     step: "03",
@@ -66,20 +66,20 @@ export const processSteps = [
   },
 ]
 
-/** Featured homepage case studies — strongest AI / product stories from Sarah's draft + live portfolio */
+/** Featured homepage case studies: strongest AI / product stories from Sarah's draft + live portfolio */
 export const featuredCaseStudies = [
   {
     id: "frankie",
-    title: "Frankie — voice interview coaching",
+    title: "Frankie: voice interview coaching",
     client: "Fair Chance Futures",
     role: "Lead engineer",
     period: "Voice AI · Interview coaching",
     problem:
-      "Fellows need realistic interview practice with scoring and structured feedback—not one-off mock sessions that disappear.",
+      "Fellows need realistic interview practice with scoring and structured feedback, not one-off mock sessions that disappear.",
     built:
       "I lead engineering for Frankie, a voice interview platform with response scoring, structured feedback, and an analytics pipeline. I implement most of the product in collaboration with a small team. Led deployment on AWS Amplify and App Runner. The system conducts behavioral practice interviews, scores responses, and connects interview data to longitudinal analytics.",
     result:
-      "Beta rollout designed to gather independent feedback and prevent groupthink. [MEASURED IMPACT METRIC - confirm with Sarah if any]",
+      "Beta rollout designed to gather independent feedback and prevent groupthink. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
     technologies: ["OpenAI Realtime", "FastAPI", "React", "AWS Amplify", "App Runner"],
     image: "/projects/frankie.webp",
     liveUrl: undefined as string | undefined,
@@ -88,16 +88,16 @@ export const featuredCaseStudies = [
   },
   {
     id: "hrpr",
-    title: "HRPR — HR policy voice assistant",
+    title: "HRPR: HR policy voice assistant",
     client: "Banyan Labs",
     role: "Software Engineer · AI Systems",
     period: "Agentic AI · Knowledge systems",
     problem:
-      "HR teams need policy answers and real actions in one conversation—not a chatbot that only retrieves text.",
+      "HR teams need policy answers and real actions in one conversation, not a chatbot that only retrieves text.",
     built:
       "A production HR voice assistant that connects policy knowledge with real actions, using retrieval, conversational memory, and dynamically discovered tools. At Banyan Labs, I designed the Python orchestration layer, built semantic retrieval with Titan Embeddings and ChromaDB, and architected a ToolRegistry for MCP discovery. I also led the move from OpenAI to Bedrock Nova while preserving latency and accuracy.",
     result:
-      "Production assistant on AWS Bedrock with RAG, MCP tool discovery, and conversational memory. [MEASURED IMPACT METRIC - confirm with Sarah if any]",
+      "Production assistant on AWS Bedrock with RAG, MCP tool discovery, and conversational memory. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
     technologies: ["AWS Bedrock", "RAG", "MCP", "Python", "ChromaDB", "Titan Embeddings"],
     image: "/projects/hrpr-orb.webp",
     liveUrl: undefined as string | undefined,
@@ -111,11 +111,11 @@ export const featuredCaseStudies = [
     role: "Full-stack / AI analysis",
     period: "AI analysis · Workflow integration",
     problem:
-      "Admissions teams need assessments (including live coding and AI prompting) connected to review workflows—not scattered forms and spreadsheets.",
+      "Admissions teams need assessments (including live coding and AI prompting) connected to review workflows, not scattered forms and spreadsheets.",
     built:
       "I built the complete portal: applicant interface, assessment taker, backend, AI analysis, and Monday.com integration. Assessments include live coding and AI prompting questions, with timed sessions and saved responses. The AI grading service evaluates answers against question-specific rubrics and returns structured scores, feedback, confidence, and review flags. Assessment status and results sync to Monday.com for staff review. Staff make the admissions decisions.",
     result:
-      "End-to-end admissions assessment workflow with AI grading and Monday.com sync for staff review. [MEASURED IMPACT METRIC - confirm with Sarah if any]",
+      "End-to-end admissions assessment workflow with AI grading and Monday.com sync for staff review. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
     technologies: ["Monday.com API", "Claude", "AI assessment analysis", "Full-stack"],
     image: "/projects/fcf-application-portal.webp",
     liveUrl: undefined as string | undefined,
@@ -124,7 +124,7 @@ export const featuredCaseStudies = [
   },
   {
     id: "trailers-website",
-    title: "We’ve Got Trailers — company website",
+    title: "We’ve Got Trailers company website",
     client: "We’ve Got Trailers",
     role: "Website",
     period: "Website · Trailer sourcing",
@@ -133,7 +133,7 @@ export const featuredCaseStudies = [
     built:
       "I built the company’s website with dedicated Home, About, and Contact pages and a customer request form. This is separate from the trailer operations application. Includes metadata and deployment configuration for launch.",
     result:
-      "Launched company site with a direct customer request flow. [TRAFFIC / LEAD METRIC - confirm with Sarah if any]",
+      "Launched company site with a direct customer request flow. [TRAFFIC / LEAD METRIC: confirm with Sarah if any]",
     technologies: ["Company website", "Responsive design", "Request form"],
     image: "/projects/trailers-website.webp",
     liveUrl: undefined as string | undefined,
@@ -192,7 +192,7 @@ export const allProjects = [
     id: "trailers-website",
     title: "We’ve Got Trailers Company Website",
     description:
-      "Company website for buying, selling, and sourcing trailers—Home, About, Contact, and a customer request form. Separate from the operations application.",
+      "Company website for buying, selling, and sourcing trailers, with Home, About, Contact, and a customer request form. Separate from the operations application.",
     image: "/projects/trailers-website.webp",
     technologies: ["Company website", "Responsive design", "Request form"],
     category: "frontend" as const,
@@ -201,7 +201,7 @@ export const allProjects = [
     id: "ai-lab-capstone",
     title: "AI Lab Capstone Showcase",
     description:
-      "Showcase website for the Fair Chance Futures AI Lab cohort—fellow profiles, project discovery, coast filters, and event registration. Capstone projects on the site were built by the fellows and their teams.",
+      "Showcase website for the Fair Chance Futures AI Lab cohort, with fellow profiles, project discovery, coast filters, and event registration. Capstone projects on the site were built by the fellows and their teams.",
     image: "/projects/ai-lab-capstone.webp",
     technologies: ["Showcase website", "Project discovery", "Event registration"],
     category: "frontend" as const,
@@ -307,48 +307,48 @@ export const aboutContent = {
     "I’m Sarah, an engineer based in Tennessee working across AI systems and full-stack software.",
     "I design and implement the application layers around AI: retrieval, tool integration, conversation state, evaluation, and deployment.",
     "My work spans voice interfaces, retrieval pipelines, tool orchestration, and the full-stack products that bring them together.",
-    "When I learned to code, everything clicked—turning ideas into working systems. From AI voice assistants with RAG to education platforms and business websites, I bridge technical complexity with software people can actually use.",
+    "When I learned to code, everything clicked: turning ideas into working systems. From AI voice assistants with RAG to education platforms and business websites, I bridge technical complexity with software people can actually use.",
   ],
-  quote: "The best code doesn't just solve problems—it creates possibilities.",
+  quote: "The best code doesn't just solve problems. It creates possibilities.",
   highlights: [
     {
       label: "Fair Chance Futures",
-      detail: "Program Solutions Engineer — Frankie, portals, AI Lab showcase",
+      detail: "Program Solutions Engineer for Frankie, portals, and the AI Lab showcase",
     },
     {
       label: "Banyan Labs",
-      detail: "Software Engineer · AI Systems — HRPR voice assistant with RAG/MCP",
+      detail: "Software Engineer · AI Systems for the HRPR voice assistant with RAG/MCP",
     },
     {
       label: "Freelance",
-      detail: "Independent software engineer since 2024 — websites, apps, AI",
+      detail: "Independent software engineer since 2024: websites, apps, and AI",
     },
     {
       label: "UpUnikSelf",
-      detail: "Front-end intern — +30% engagement via responsive UX",
+      detail: "Front-end intern, +30% engagement via responsive UX",
     },
   ],
 }
 
 export const experience = [
   {
-    year: "2025 – Present",
+    year: "2025 - Present",
     title: "Program Solutions Engineer",
     company: "Fair Chance Futures (Columbia University)",
     description:
-      "Build and lead engineering across education and AI products—including Frankie (voice interview coaching), the FCF Application Portal with AI assessment analysis and Monday.com integration, Progress Log for multi-cohort tracking, and the AI Lab Capstone Showcase website.",
+      "Build and lead engineering across education and AI products, including Frankie (voice interview coaching), the FCF Application Portal with AI assessment analysis and Monday.com integration, Progress Log for multi-cohort tracking, and the AI Lab Capstone Showcase website.",
     technologies: ["React", "FastAPI", "OpenAI Realtime", "Claude", "Next.js", "PostgreSQL"],
   },
   {
-    year: "2024 – Present",
+    year: "2024 - Present",
     title: "Freelance Software Engineer",
     company: "Independent",
     description:
-      "Independent engineering for businesses and organizations—company websites, web applications, and AI-enabled workflows. Example: We’ve Got Trailers company website (Home, About, Contact, request form) and related product work.",
+      "Independent engineering for businesses and organizations: company websites, web applications, and AI-enabled workflows. Example: We’ve Got Trailers company website (Home, About, Contact, request form) and related product work.",
     technologies: ["Next.js", "React", "Full-stack", "AI integration"],
   },
   {
-    year: "2025 – 2026",
+    year: "2025 - 2026",
     title: "Software Engineer · AI Systems",
     company: "Banyan Labs",
     description:
@@ -357,7 +357,7 @@ export const experience = [
   },
   {
     year: "Aug 2025 - Present",
-    title: "Teaching Team Assistant - Applied AI Solutions Engineering",
+    title: "Teaching Team Assistant for Applied AI Solutions Engineering",
     company: "Justice Through Code",
     description:
       "Mentor 12+ mid-career professionals transitioning into AI engineering roles through intensive 40-week program focused on Python, machine learning, and production-grade system development. Deliver 9+ hours weekly of live technical instruction support across virtual classrooms.",
@@ -369,7 +369,7 @@ export const experience = [
     ],
   },
   {
-    year: "2024 – 2025",
+    year: "2024 - 2025",
     title: "Front End Developer Intern",
     company: "UpUnikSelf",
     description:
@@ -386,25 +386,25 @@ export const experience = [
   },
 ]
 
-/** Placeholders — draft site had no testimonials; do not invent quotes */
+/** Placeholders: draft site had no testimonials; do not invent quotes */
 export const testimonials = [
   {
     quote:
-      "[TESTIMONIAL - confirm with Sarah: quote about clarity, delivery speed, or AI quality]",
-    name: "[CLIENT NAME - confirm with Sarah]",
-    role: "[ROLE / COMPANY - confirm with Sarah]",
+      "[TESTIMONIAL: confirm with Sarah: quote about clarity, delivery speed, or AI quality]",
+    name: "[CLIENT NAME: confirm with Sarah]",
+    role: "[ROLE / COMPANY: confirm with Sarah]",
   },
   {
     quote:
-      "[TESTIMONIAL - confirm with Sarah: quote about business impact or collaboration]",
-    name: "[CLIENT NAME - confirm with Sarah]",
-    role: "[ROLE / COMPANY - confirm with Sarah]",
+      "[TESTIMONIAL: confirm with Sarah: quote about business impact or collaboration]",
+    name: "[CLIENT NAME: confirm with Sarah]",
+    role: "[ROLE / COMPANY: confirm with Sarah]",
   },
   {
     quote:
-      "[TESTIMONIAL - confirm with Sarah: quote about product polish or reliability]",
-    name: "[CLIENT NAME - confirm with Sarah]",
-    role: "[ROLE / COMPANY - confirm with Sarah]",
+      "[TESTIMONIAL: confirm with Sarah: quote about product polish or reliability]",
+    name: "[CLIENT NAME: confirm with Sarah]",
+    role: "[ROLE / COMPANY: confirm with Sarah]",
   },
 ]
 
@@ -416,7 +416,7 @@ export const pricingPackages = [
     pricePrefix: "Starting at",
     description: "A clean, mobile-friendly site to get online fast.",
     features: [
-      "1–3 pages",
+      "1-3 pages",
       "Mobile-friendly layout",
       "Contact form",
       "Hosting setup",
@@ -436,7 +436,7 @@ export const pricingPackages = [
     pricePrefix: "Starting at",
     description: "The most popular package for established businesses.",
     features: [
-      "3–5 pages",
+      "3-5 pages",
       "Contact form",
       "On-page SEO included",
       "Two revision rounds",
@@ -450,7 +450,7 @@ export const pricingPackages = [
     pricePrefix: "Starting at",
     description: "More pages and stronger SEO for growing service businesses.",
     features: [
-      "8–12 pages",
+      "8-12 pages",
       "Service / area pages",
       "Booking or quote form",
       "Fuller SEO",
