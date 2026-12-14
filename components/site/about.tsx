@@ -11,7 +11,7 @@ export default function About() {
   const reducedMotion = usePrefersReducedMotion()
 
   return (
-    <section id="about" className="relative px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="about" className="relative z-10 bg-[#05010d] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,_rgba(34,211,238,0.06),_transparent_45%)]" />
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">

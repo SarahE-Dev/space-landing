@@ -1,217 +1,593 @@
 "use client"
 
-import { useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
+import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing"
 import * as THREE from "three"
-import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
+import type { WebGLQuality } from "@/hooks/use-webgl-quality"
 
 type NodeData = {
   position: THREE.Vector3
   phase: number
   speed: number
+  size: number
 }
 
-function buildGraph(count = 42) {
+type LinkData = {
+  curve: THREE.QuadraticBezierCurve3
+}
+
+function buildGraph(count: number) {
   const nodes: NodeData[] = []
   for (let i = 0; i < count; i++) {
     const theta = Math.acos(1 - (2 * (i + 0.5)) / count)
     const phi = Math.PI * (1 + Math.sqrt(5)) * i
-    const radius = 1.55 + (i % 5) * 0.08
+    const shell = i % 3
+    const radius = (1.35 + (i % 7) * 0.05) * (shell === 0 ? 0.7 : shell === 1 ? 1 : 1.2)
     nodes.push({
       position: new THREE.Vector3(
         radius * Math.sin(theta) * Math.cos(phi),
-        radius * Math.cos(theta) * 0.85,
+        radius * Math.cos(theta) * 0.78,
         radius * Math.sin(theta) * Math.sin(phi)
       ),
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.35 + Math.random() * 0.45,
+      phase: (i * 0.37) % (Math.PI * 2),
+      speed: 0.22 + (i % 5) * 0.07,
+      size: 0.025 + (i % 4) * 0.009,
     })
   }
 
-  const links: [number, number][] = []
+  const links: LinkData[] = []
   for (let i = 0; i < nodes.length; i++) {
-    const distances = nodes
+    const nearest = nodes
       .map((node, j) => ({ j, d: nodes[i].position.distanceTo(node.position) }))
-      .filter((entry) => entry.j !== i)
+      .filter((e) => e.j !== i)
       .sort((a, b) => a.d - b.d)
-      .slice(0, 3)
-    for (const entry of distances) {
-      if (entry.j > i) links.push([i, entry.j])
+      .slice(0, 2)
+
+    for (const entry of nearest) {
+      if (entry.j <= i) continue
+      const a = nodes[i].position
+      const b = nodes[entry.j].position
+      const mid = a.clone().add(b).multiplyScalar(0.5)
+      const outward = mid.clone().normalize().multiplyScalar(0.32 + entry.d * 0.1)
+      links.push({
+        curve: new THREE.QuadraticBezierCurve3(a.clone(), mid.add(outward), b.clone()),
+      })
     }
   }
 
   return { nodes, links }
 }
 
-function NeuralGraph({ animate }: { animate: boolean }) {
-  const { nodes, links } = useMemo(() => buildGraph(48), [])
+const coreVertex = /* glsl */ `
+  varying vec3 vNormal;
+  varying vec3 vViewPosition;
+  void main() {
+    vNormal = normalize(normalMatrix * normal);
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vViewPosition = -mv.xyz;
+    gl_Position = projectionMatrix * mv;
+  }
+`
+
+const coreFragment = /* glsl */ `
+  uniform float uTime;
+  uniform float uMorph;
+  uniform vec3 uColorCore;
+  uniform vec3 uColorRim;
+  varying vec3 vNormal;
+  varying vec3 vViewPosition;
+
+  float hash(vec3 p) {
+    p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+    p *= 17.0;
+    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+  }
+
+  float noise(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x),
+          mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+      mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+          mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
+      f.z
+    );
+  }
+
+  void main() {
+    vec3 normal = normalize(vNormal);
+    vec3 viewDir = normalize(vViewPosition);
+    float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.4);
+
+    float n = noise(normal * 3.2 + vec3(uTime * 0.35, uTime * 0.22, uMorph));
+    float pulse = 0.55 + 0.45 * sin(uTime * 1.6 + n * 6.2831);
+
+    vec3 color = mix(uColorCore, uColorRim, fresnel);
+    color += uColorRim * fresnel * (0.65 + uMorph * 0.55);
+    color += vec3(0.15, 0.35, 0.4) * n * pulse;
+
+    float alpha = 0.72 + fresnel * 0.28;
+    gl_FragColor = vec4(color, alpha);
+  }
+`
+
+function ShaderCore({
+  animate,
+  morph,
+}: {
+  animate: boolean
+  morph: React.MutableRefObject<number>
+}) {
+  const matRef = useRef<THREE.ShaderMaterial>(null)
   const groupRef = useRef<THREE.Group>(null)
-  const pointsRef = useRef<THREE.Points>(null)
-  const linesRef = useRef<THREE.LineSegments>(null)
+  const shellRef = useRef<THREE.Mesh>(null)
+  const latticeRef = useRef<THREE.Mesh>(null)
 
-  const positions = useMemo(() => {
-    const arr = new Float32Array(nodes.length * 3)
-    nodes.forEach((node, i) => {
-      arr[i * 3] = node.position.x
-      arr[i * 3 + 1] = node.position.y
-      arr[i * 3 + 2] = node.position.z
-    })
-    return arr
-  }, [nodes])
-
-  const linePositions = useMemo(() => {
-    const arr = new Float32Array(links.length * 6)
-    links.forEach(([a, b], i) => {
-      arr[i * 6] = nodes[a].position.x
-      arr[i * 6 + 1] = nodes[a].position.y
-      arr[i * 6 + 2] = nodes[a].position.z
-      arr[i * 6 + 3] = nodes[b].position.x
-      arr[i * 6 + 4] = nodes[b].position.y
-      arr[i * 6 + 5] = nodes[b].position.z
-    })
-    return arr
-  }, [links, nodes])
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uMorph: { value: 0 },
+      uColorCore: { value: new THREE.Color("#67e8f9") },
+      uColorRim: { value: new THREE.Color("#ff2d95") },
+    }),
+    []
+  )
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime()
-    if (groupRef.current && animate) {
-      groupRef.current.rotation.y = t * 0.08
-      groupRef.current.rotation.x = Math.sin(t * 0.15) * 0.08
+    const m = morph.current
+    if (matRef.current) {
+      matRef.current.uniforms.uTime.value = t
+      matRef.current.uniforms.uMorph.value = m
     }
+    if (!animate || !groupRef.current) return
 
-    if (!pointsRef.current || !animate) return
-    const geo = pointsRef.current.geometry
-    const pos = geo.attributes.position as THREE.BufferAttribute
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i]
-      const pulse = 1 + Math.sin(t * node.speed + node.phase) * 0.04
-      pos.setXYZ(
-        i,
-        node.position.x * pulse,
-        node.position.y * pulse,
-        node.position.z * pulse
-      )
+    const breathe = 1 + Math.sin(t * 1.25) * 0.035 + m * 0.12
+    groupRef.current.scale.setScalar(breathe)
+
+    if (shellRef.current) {
+      shellRef.current.rotation.y = t * 0.16
+      shellRef.current.rotation.z = Math.sin(t * 0.3) * 0.12
+      shellRef.current.scale.setScalar(1 + m * 0.25)
     }
-    pos.needsUpdate = true
+    if (latticeRef.current) {
+      latticeRef.current.rotation.y = -t * 0.22
+      latticeRef.current.rotation.x = t * 0.08 + m * 0.4
+    }
   })
 
   return (
-    <group ref={groupRef} position={[0.2, 0, 0]} scale={1.15}>
-      <points ref={pointsRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[positions, 3]}
-            count={nodes.length}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.055}
-          color="#67e8f9"
+    <group ref={groupRef}>
+      <mesh ref={shellRef}>
+        <sphereGeometry args={[0.92, 48, 48]} />
+        <meshBasicMaterial
+          color="#ff2d95"
           transparent
-          opacity={0.95}
-          sizeAttenuation
+          opacity={0.1}
           depthWrite={false}
-        />
-      </points>
-
-      <lineSegments ref={linesRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[linePositions, 3]}
-            count={links.length * 2}
-          />
-        </bufferGeometry>
-        <lineBasicMaterial color="#c026d3" transparent opacity={0.35} />
-      </lineSegments>
-
-      <mesh>
-        <icosahedronGeometry args={[0.42, 1]} />
-        <meshStandardMaterial
-          color="#0b1020"
-          emissive="#ff2d95"
-          emissiveIntensity={0.55}
-          wireframe
-          transparent
-          opacity={0.55}
+          blending={THREE.AdditiveBlending}
         />
       </mesh>
+
       <mesh>
-        <sphereGeometry args={[0.18, 24, 24]} />
+        <icosahedronGeometry args={[0.56, 3]} />
+        <shaderMaterial
+          ref={matRef}
+          vertexShader={coreVertex}
+          fragmentShader={coreFragment}
+          uniforms={uniforms}
+          transparent
+          depthWrite={false}
+        />
+      </mesh>
+
+      <mesh ref={latticeRef}>
+        <icosahedronGeometry args={[0.5, 1]} />
         <meshStandardMaterial
           color="#22d3ee"
           emissive="#22d3ee"
           emissiveIntensity={0.9}
+          wireframe
           transparent
-          opacity={0.85}
+          opacity={0.45}
         />
       </mesh>
 
-      <ambientLight intensity={0.35} />
-      <pointLight position={[2, 2, 2]} intensity={1.2} color="#67e8f9" />
-      <pointLight position={[-2, -1, 1]} intensity={0.8} color="#ff2d95" />
+      <mesh>
+        <sphereGeometry args={[0.2, 48, 48]} />
+        <meshStandardMaterial
+          color="#e0f7ff"
+          emissive="#22d3ee"
+          emissiveIntensity={2.8}
+          roughness={0.15}
+        />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.08, 24, 24]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
+
+      <pointLight color="#67e8f9" intensity={2.4} distance={5} decay={2} />
+      <pointLight color="#ff2d95" intensity={1.6} distance={4} decay={2} position={[0.4, -0.25, 0.3]} />
     </group>
   )
 }
 
-export function NeuralSceneFallback() {
+function NeuralNetwork({
+  nodes,
+  links,
+  animate,
+  morph,
+  light,
+}: {
+  nodes: NodeData[]
+  links: LinkData[]
+  animate: boolean
+  morph: React.MutableRefObject<number>
+  light: boolean
+}) {
+  const nodesRef = useRef<THREE.Group>(null)
+  const tubes = useMemo(
+    () =>
+      links.map((link, i) => ({
+        geometry: new THREE.TubeGeometry(link.curve, light ? 16 : 28, light ? 0.005 : 0.0065, 5, false),
+        color: i % 2 === 0 ? "#22d3ee" : "#ff2d95",
+      })),
+    [links, light]
+  )
+
+  useFrame((state) => {
+    if (!animate || !nodesRef.current) return
+    const t = state.clock.getElapsedTime()
+    const m = morph.current
+    nodesRef.current.children.forEach((child, i) => {
+      const node = nodes[i]
+      if (!node || !(child instanceof THREE.Mesh)) return
+      const pulse = 1 + Math.sin(t * node.speed + node.phase) * (0.16 + m * 0.12)
+      child.scale.setScalar(pulse)
+    })
+  })
+
+  return (
+    <group>
+      {tubes.map((tube, i) => (
+        <mesh key={i} geometry={tube.geometry}>
+          <meshBasicMaterial
+            color={tube.color}
+            transparent
+            opacity={0.26}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
+      ))}
+      <group ref={nodesRef}>
+        {nodes.map((node, i) => (
+          <mesh key={i} position={node.position}>
+            <sphereGeometry args={[node.size, light ? 10 : 14, light ? 10 : 14]} />
+            <meshStandardMaterial
+              color={i % 3 === 0 ? "#ff2d95" : "#67e8f9"}
+              emissive={i % 3 === 0 ? "#ff2d95" : "#22d3ee"}
+              emissiveIntensity={1.5}
+              roughness={0.3}
+            />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  )
+}
+
+function DataFlows({
+  links,
+  animate,
+  morph,
+  count,
+}: {
+  links: LinkData[]
+  animate: boolean
+  morph: React.MutableRefObject<number>
+  count: number
+}) {
+  const pointsRef = useRef<THREE.Points>(null)
+  const { positions, meta } = useMemo(() => {
+    const positions = new Float32Array(count * 3)
+    const meta = Array.from({ length: count }, (_, i) => ({
+      linkIndex: i % Math.max(links.length, 1),
+      offset: (i * 0.17) % 1,
+      speed: 0.1 + (i % 6) * 0.03,
+    }))
+    return { positions, meta }
+  }, [count, links.length])
+
+  useFrame((state) => {
+    if (!animate || !pointsRef.current || links.length === 0) return
+    const t = state.clock.getElapsedTime()
+    const attr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute
+    const boost = 1 + morph.current * 0.8
+    for (let i = 0; i < count; i++) {
+      const m = meta[i]
+      const link = links[m.linkIndex]
+      if (!link) continue
+      const u = (m.offset + t * m.speed * boost) % 1
+      const p = link.curve.getPoint(u)
+      attr.setXYZ(i, p.x, p.y, p.z)
+    }
+    attr.needsUpdate = true
+  })
+
+  return (
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.048}
+        color="#e0f7ff"
+        transparent
+        opacity={0.92}
+        sizeAttenuation
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
+    </points>
+  )
+}
+
+function DriftField({ count, animate }: { count: number; animate: boolean }) {
+  const ref = useRef<THREE.Points>(null)
+  const positions = useMemo(() => {
+    const arr = new Float32Array(count * 3)
+    for (let i = 0; i < count; i++) {
+      arr[i * 3] = (Math.random() - 0.5) * 8
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 6
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 5 - 1
+    }
+    return arr
+  }, [count])
+
+  useFrame((state) => {
+    if (!animate || !ref.current) return
+    ref.current.rotation.y = state.clock.getElapsedTime() * 0.02
+  })
+
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.015}
+        color="#a855f7"
+        transparent
+        opacity={0.45}
+        depthWrite={false}
+        sizeAttenuation
+      />
+    </points>
+  )
+}
+
+export type ExperienceProps = {
+  quality: Exclude<WebGLQuality, "none">
+  scrollProgress: React.MutableRefObject<number>
+}
+
+function SceneContent({ quality, scrollProgress }: ExperienceProps) {
+  const rootRef = useRef<THREE.Group>(null)
+  const parallaxRef = useRef<THREE.Group>(null)
+  const morph = useRef(0)
+  const pointer = useRef({ x: 0, y: 0 })
+  const light = quality === "low"
+  const graph = useMemo(() => buildGraph(light ? 22 : 36), [light])
+
+  useEffect(() => {
+    const onMove = (event: PointerEvent) => {
+      pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1
+      pointer.current.y = (event.clientY / window.innerHeight) * 2 - 1
+    }
+    window.addEventListener("pointermove", onMove, { passive: true })
+    return () => window.removeEventListener("pointermove", onMove)
+  }, [])
+
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime()
+    const p = scrollProgress.current
+    // Hero → services → work morph curve
+    const targetMorph = THREE.MathUtils.smoothstep(p, 0.02, 0.28) * 0.85 + THREE.MathUtils.smoothstep(p, 0.28, 0.55) * 0.4
+    morph.current += (targetMorph - morph.current) * 0.06
+
+    // Camera path: start framed on core, then dolly out / orbit as you scroll
+    const cam = state.camera
+    const camX = 0.35 + p * 0.9
+    const camY = 0.12 + Math.sin(p * Math.PI) * 0.35
+    const camZ = 3.7 - p * 1.1
+    cam.position.x += (camX - cam.position.x) * 0.05
+    cam.position.y += (camY - cam.position.y) * 0.05
+    cam.position.z += (camZ - cam.position.z) * 0.05
+    cam.lookAt(0.1, 0.05, 0)
+
+    if (rootRef.current) {
+      rootRef.current.rotation.y = t * 0.04 + p * 1.2
+      rootRef.current.rotation.x = Math.sin(t * 0.2) * 0.05 + p * 0.25
+      const fade = 1 - THREE.MathUtils.smoothstep(p, 0.62, 0.9)
+      rootRef.current.scale.setScalar(1.05 + morph.current * 0.15)
+      rootRef.current.visible = fade > 0.05
+      rootRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material && "opacity" in obj.material) {
+          // leave materials alone; visibility handles late-scroll fade
+        }
+      })
+      // Dim via group position push back late in page
+      rootRef.current.position.z = -p * 0.8
+    }
+
+    if (parallaxRef.current) {
+      const tx = pointer.current.x * (0.22 + morph.current * 0.1)
+      const ty = pointer.current.y * 0.12
+      parallaxRef.current.rotation.y += (tx - parallaxRef.current.rotation.y) * 0.05
+      parallaxRef.current.rotation.x += (-ty - parallaxRef.current.rotation.x) * 0.05
+    }
+
+    // Mouse-reactive key light
+    const key = state.scene.getObjectByName("key-light") as THREE.PointLight | undefined
+    if (key) {
+      key.position.x = 1.5 + pointer.current.x * 1.2
+      key.position.y = 1.2 + pointer.current.y * 0.8
+      key.intensity = 1.1 + morph.current * 0.8
+    }
+  })
+
+  return (
+    <>
+      <ambientLight intensity={0.22} />
+      <directionalLight position={[3, 2, 4]} intensity={0.45} color="#c4b5fd" />
+      <pointLight name="key-light" position={[1.5, 1.2, 2]} intensity={1.2} color="#67e8f9" distance={8} />
+
+      <group ref={parallaxRef}>
+        <group ref={rootRef} position={[0.2, 0.05, 0]}>
+          <ShaderCore animate morph={morph} />
+          <NeuralNetwork nodes={graph.nodes} links={graph.links} animate morph={morph} light={light} />
+          <DataFlows
+            links={graph.links}
+            animate
+            morph={morph}
+            count={light ? 24 : 52}
+          />
+          <DriftField count={light ? 40 : 90} animate />
+        </group>
+      </group>
+
+      {quality === "high" && (
+        <EffectComposer multisampling={4}>
+          <Bloom intensity={1.2} luminanceThreshold={0.2} luminanceSmoothing={0.5} mipmapBlur />
+          <Vignette eskil={false} offset={0.2} darkness={0.5} />
+        </EffectComposer>
+      )}
+    </>
+  )
+}
+
+export function NeuralSceneFallback({ dense = false }: { dense?: boolean }) {
   return (
     <div
       aria-hidden
       className="absolute inset-0 overflow-hidden"
       style={{
         background:
-          "radial-gradient(ellipse 60% 50% at 70% 40%, rgba(34,211,238,0.18), transparent 60%), radial-gradient(ellipse 50% 45% at 55% 55%, rgba(255,45,149,0.14), transparent 55%), radial-gradient(ellipse 40% 40% at 75% 70%, rgba(168,85,247,0.12), transparent 50%)",
+          "radial-gradient(ellipse 55% 50% at 68% 42%, rgba(34,211,238,0.24), transparent 58%), radial-gradient(ellipse 48% 42% at 62% 48%, rgba(255,45,149,0.22), transparent 55%), radial-gradient(ellipse 40% 36% at 74% 62%, rgba(168,85,247,0.18), transparent 50%)",
       }}
     >
-      <svg className="absolute inset-0 h-full w-full opacity-50" viewBox="0 0 800 600" fill="none">
-        <g stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="1">
-          <path d="M520 120 L610 210 L700 160 L650 300 L740 340" />
-          <path d="M480 280 L580 320 L640 420 L560 470" />
-          <path d="M540 200 L500 340 L620 380" />
-        </g>
-        <g fill="#67e8f9">
-          <circle cx="520" cy="120" r="4" />
-          <circle cx="610" cy="210" r="3.5" />
-          <circle cx="700" cy="160" r="3" />
-          <circle cx="650" cy="300" r="4" />
-          <circle cx="580" cy="320" r="3.5" />
-          <circle cx="640" cy="420" r="3" />
-        </g>
-        <g fill="#ff2d95">
-          <circle cx="500" cy="340" r="3.5" />
-          <circle cx="560" cy="470" r="3" />
-          <circle cx="740" cy="340" r="3.5" />
-        </g>
-        <circle cx="600" cy="300" r="28" stroke="#ff2d95" strokeOpacity="0.5" fill="none" />
-        <circle cx="600" cy="300" r="10" fill="#22d3ee" fillOpacity="0.7" />
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 900 700" fill="none">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+            <stop offset="35%" stopColor="#67e8f9" stopOpacity="0.85" />
+            <stop offset="70%" stopColor="#ff2d95" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#ff2d95" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="arcCyan" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0" />
+            <stop offset="50%" stopColor="#67e8f9" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="arcMag" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="#ff2d95" stopOpacity="0" />
+            <stop offset="50%" stopColor="#ff2d95" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
+          </linearGradient>
+          <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
+        </defs>
+
+        <circle cx="620" cy="330" r="130" fill="url(#coreGlow)" opacity="0.6" filter="url(#softBlur)" />
+        <circle cx="620" cy="330" r="82" stroke="#a855f7" strokeOpacity="0.4" strokeWidth="1.5" />
+        <circle cx="620" cy="330" r="56" stroke="#22d3ee" strokeOpacity="0.5" strokeWidth="1.25" />
+        <circle cx="620" cy="330" r="28" fill="#67e8f9" fillOpacity="0.88" />
+        <circle cx="620" cy="330" r="11" fill="#ffffff" />
+
+        <path d="M620 330 C510 200, 420 170, 340 205" stroke="url(#arcCyan)" strokeWidth="1.6" />
+        <path d="M620 330 C720 215, 800 235, 840 305" stroke="url(#arcMag)" strokeWidth="1.6" />
+        <path d="M620 330 C535 430, 470 510, 400 535" stroke="url(#arcMag)" strokeWidth="1.4" />
+        <path d="M620 330 C710 420, 770 480, 815 515" stroke="url(#arcCyan)" strokeWidth="1.4" />
+        <path d="M620 330 C555 275, 495 295, 455 360" stroke="url(#arcCyan)" strokeWidth="1.25" />
+        <path d="M620 330 C690 365, 735 325, 780 275" stroke="url(#arcMag)" strokeWidth="1.25" />
+        {dense && (
+          <>
+            <path d="M620 330 C580 180, 640 140, 700 160" stroke="url(#arcCyan)" strokeWidth="1.1" />
+            <path d="M620 330 C650 500, 580 560, 520 580" stroke="url(#arcMag)" strokeWidth="1.1" />
+          </>
+        )}
+
+        {[
+          [340, 205, "#67e8f9"],
+          [840, 305, "#ff2d95"],
+          [400, 535, "#ff2d95"],
+          [815, 515, "#67e8f9"],
+          [455, 360, "#67e8f9"],
+          [780, 275, "#ff2d95"],
+          [530, 240, "#a855f7"],
+          [710, 460, "#67e8f9"],
+        ].map(([x, y, color], i) => (
+          <g key={i}>
+            <circle cx={x as number} cy={y as number} r="8" fill={color as string} fillOpacity="0.22" />
+            <circle cx={x as number} cy={y as number} r="3.4" fill={color as string} />
+          </g>
+        ))}
       </svg>
     </div>
   )
 }
 
-export default function NeuralScene({ className = "" }: { className?: string }) {
-  const reducedMotion = usePrefersReducedMotion()
-
-  if (reducedMotion) {
-    return (
-      <div className={className}>
-        <NeuralSceneFallback />
-      </div>
-    )
-  }
+/** Full interactive experience canvas (desktop / low tier). */
+export function ExperienceCanvas({ quality, scrollProgress }: ExperienceProps) {
+  const dpr: [number, number] = quality === "high" ? [1, 2] : [1, 1.25]
 
   return (
-    <div className={className}>
-      <Canvas
-        dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 4.2], fov: 45 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        style={{ background: "transparent" }}
-      >
-        <NeuralGraph animate={!reducedMotion} />
-      </Canvas>
+    <Canvas
+      dpr={dpr}
+      camera={{ position: [0.35, 0.12, 3.7], fov: 42, near: 0.1, far: 40 }}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.05,
+      }}
+      style={{ background: "transparent" }}
+    >
+      <SceneContent quality={quality} scrollProgress={scrollProgress} />
+    </Canvas>
+  )
+}
+
+/** Hero-only mount kept for dynamic import compatibility. */
+export default function NeuralScene({
+  className = "",
+  quality = "high",
+}: {
+  className?: string
+  quality?: Exclude<WebGLQuality, "none">
+}) {
+  const scrollProgress = useRef(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      scrollProgress.current = Math.min(1, Math.max(0, window.scrollY / max))
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  return (
+    <div className={`relative h-full w-full ${className}`}>
+      <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
     </div>
   )
 }

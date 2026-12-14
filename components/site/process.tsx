@@ -9,7 +9,7 @@ export default function Process() {
   const reducedMotion = usePrefersReducedMotion()
 
   return (
-    <section id="process" className="relative px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="process" className="relative z-10 bg-[#05010d] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="How I work"

@@ -1,70 +1,62 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { siteConfig } from "@/lib/content"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
-import { NeuralSceneFallback } from "./neural-scene"
-
-const NeuralScene = dynamic(() => import("./neural-scene"), {
-  ssr: false,
-  loading: () => <NeuralSceneFallback />,
-})
+import { ExperienceFallback } from "./site-experience"
 
 export default function Hero() {
   const isMobile = useMediaQuery("(max-width: 767px)")
   const reducedMotion = usePrefersReducedMotion()
-  const show3d = !isMobile && !reducedMotion
+  // Desktop WebGL lives in SiteExperience (scroll-driven). Mobile/reduced-motion get a polished static fallback.
+  const showFallback = isMobile || reducedMotion
 
   return (
     <section
       id="home"
       className="relative isolate min-h-[100svh] overflow-hidden pt-20"
     >
-      {/* Full-bleed atmospheric plane */}
+      {/* Base wash — fully opaque on mobile; on desktop the right side stays clear so the fixed WebGL layer shows through */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 md:right-[42%]"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 15% 20%, rgba(34,211,238,0.12), transparent 55%), radial-gradient(ellipse 70% 50% at 85% 30%, rgba(255,45,149,0.14), transparent 50%), radial-gradient(ellipse 90% 70% at 50% 100%, rgba(88,28,135,0.35), transparent 55%), linear-gradient(180deg, #05010d 0%, #0a0618 45%, #070312 100%)",
+            "radial-gradient(ellipse 80% 60% at 20% 20%, rgba(34,211,238,0.12), transparent 55%), radial-gradient(ellipse 90% 70% at 40% 100%, rgba(88,28,135,0.35), transparent 55%), linear-gradient(180deg, #05010d 0%, #0a0618 45%, #070312 100%)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-soft-light"
+        className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-soft-light md:right-[42%]"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
         }}
       />
+      {/* Soft blend into the 3D plane on desktop */}
+      {!isMobile && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-[48%] right-[20%] z-[1] bg-gradient-to-r from-[#05010d] via-[#05010d]/55 to-transparent"
+        />
+      )}
 
-      {/* 3D / fallback visual — desktop sits to the right; mobile is a soft backdrop under a readable scrim */}
-      <div
-        className={`pointer-events-none absolute inset-y-0 right-0 z-0 ${
-          isMobile ? "left-0 opacity-40" : "left-[38%] opacity-90"
-        }`}
-        aria-hidden
-      >
-        {show3d ? (
-          <NeuralScene className="h-full w-full" />
-        ) : (
-          <NeuralSceneFallback />
-        )}
-      </div>
+      {showFallback && (
+        <div
+          className={`pointer-events-none absolute inset-y-0 right-0 z-0 ${
+            isMobile ? "left-0 opacity-45" : "left-[38%] opacity-90"
+          }`}
+        >
+          <ExperienceFallback />
+        </div>
+      )}
 
       {isMobile && (
         <div
           aria-hidden
           className="absolute inset-0 z-[1] bg-gradient-to-b from-[#05010d]/75 via-[#05010d]/88 to-[#05010d]"
-        />
-      )}
-      {!isMobile && (
-        <div
-          aria-hidden
-          className="absolute inset-y-0 left-0 z-[1] w-[58%] bg-gradient-to-r from-[#05010d] via-[#05010d]/92 to-transparent"
         />
       )}
 

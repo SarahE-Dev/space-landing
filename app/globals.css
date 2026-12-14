@@ -50,6 +50,7 @@ html {
   scrollbar-color: #22d3ee rgba(5, 1, 13, 0.8);
 }
 
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

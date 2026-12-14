@@ -7,12 +7,13 @@ import { ExternalLink, Github } from "lucide-react"
 import { featuredCaseStudies } from "@/lib/content"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import SectionHeading from "./section-heading"
+import { CaseStudyRibbon } from "./section-accent"
 
 export default function CaseStudies() {
   const reducedMotion = usePrefersReducedMotion()
 
   return (
-    <section id="work" className="relative px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="work" className="relative z-10 bg-[#05010d] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(255,45,149,0.07),_transparent_50%)]" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
@@ -29,10 +30,11 @@ export default function CaseStudies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.55 }}
-              className={`grid items-center gap-8 lg:grid-cols-2 ${
+              className={`relative grid items-center gap-8 lg:grid-cols-2 ${
                 index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
               }`}
             >
+              <CaseStudyRibbon />
               <div className="relative aspect-[16/10] overflow-hidden border border-white/10 bg-slate-950/40">
                 <Image
                   src={study.image}
@@ -40,6 +42,8 @@ export default function CaseStudies() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
+                  loading="lazy"
+                  quality={70}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05010d]/70 via-transparent to-transparent" />
               </div>
