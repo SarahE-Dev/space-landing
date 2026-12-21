@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate min-h-[100svh] overflow-hidden pt-20"
+      className="relative isolate min-h-[100svh] overflow-hidden pt-16"
     >
       {/*
         Atmosphere: left text column stays opaque; right stays transparent so
@@ -56,19 +56,10 @@ export default function Hero() {
         />
       )}
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-start px-4 pb-6 pt-6 sm:justify-center sm:px-6 sm:pb-16 sm:pt-8 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-4 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-6 lg:px-8 [@media(max-height:700px)]:justify-start [@media(max-height:700px)]:pt-4">
         <div className="max-w-xl lg:max-w-[48%]">
-          <motion.p
-            className="text-sm font-medium tracking-tight text-slate-300"
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: easeOut }}
-          >
-            {siteConfig.name}
-          </motion.p>
-
           <motion.h1
-            className="mt-3 max-w-xl text-balance font-display text-[1.95rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:mt-4 sm:text-5xl md:text-[3.15rem] lg:text-[3.35rem]"
+            className="max-w-xl text-balance font-display text-[1.85rem] font-semibold leading-[1.05] tracking-[-0.04em] text-white sm:text-[2.45rem] md:text-[2.7rem] lg:text-[3.05rem] [@media(max-height:700px)]:text-[2.05rem] [@media(max-height:700px)]:leading-[1.04] md:[@media(max-height:700px)]:text-[2.2rem]"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08, ease: easeOut }}
@@ -77,7 +68,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-slate-300 sm:text-lg"
+            className="mt-3 max-w-lg text-pretty text-base leading-snug text-slate-300 sm:mt-4 sm:text-lg sm:leading-relaxed [@media(max-height:700px)]:mt-2.5 [@media(max-height:700px)]:text-[0.95rem] [@media(max-height:700px)]:leading-snug"
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18, ease: easeOut }}
@@ -85,7 +76,7 @@ export default function Hero() {
             {siteConfig.supporting}
           </motion.p>
           <motion.p
-            className="mt-4 text-sm text-slate-400"
+            className="mt-2.5 text-sm leading-snug text-slate-400 [@media(max-height:700px)]:mt-2"
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.55, delay: 0.28 }}
@@ -94,7 +85,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center"
+            className="mt-5 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center [@media(max-height:700px)]:mt-4"
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.34, ease: easeOut }}
