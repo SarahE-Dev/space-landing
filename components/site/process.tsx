@@ -15,7 +15,6 @@ export default function Process() {
         <SectionHeading
           eyebrow="How I work"
           title="A clear path from idea to launch"
-          description="Four steps, from the first call to a clean handoff."
         />
 
         <ol className="relative grid gap-5 lg:grid-cols-4">
@@ -37,7 +36,7 @@ export default function Process() {
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
+              transition={{ duration: 0.5, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
               className="surface relative p-5"
             >
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-cyan-400/30 bg-cyan-400/10 font-display text-sm text-cyan-200">

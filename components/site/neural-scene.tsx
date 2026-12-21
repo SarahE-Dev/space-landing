@@ -86,12 +86,10 @@ function buildGraph(count: number) {
     let x = radius * Math.sin(theta) * Math.cos(phi)
     const y = radius * Math.cos(theta) * 0.72
     let z = radius * Math.sin(theta) * Math.sin(phi)
-    // Bias slightly outward on +X so the silhouette reads to the right
-    x = x * 0.92 + 0.08
     nodes.push({
       position: new THREE.Vector3(x, y, z),
       phase: (i * 0.37) % (Math.PI * 2),
-      speed: 0.22 + (i % 5) * 0.07,
+      speed: 0.12 + (i % 5) * 0.03,
       size: 0.012 + (i % 4) * 0.004,
     })
   }
@@ -160,21 +158,25 @@ const coreFragment = /* glsl */ `
   void main() {
     vec3 normal = normalize(vNormal);
     vec3 viewDir = normalize(vViewPosition);
-    float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.55);
+    float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.7);
+    float flow = noise(normal * 1.45 + vec3(uTime * 0.045, uTime * 0.03, uMorph * 0.28));
+    float drift = noise(normal * 2.4 - vec3(uTime * 0.022, 0.16, uTime * 0.032));
+    float rim = smoothstep(0.12, 0.94, fresnel);
+    float facing = max(dot(normal, viewDir), 0.0);
+    float core = pow(facing, 1.35);
+    vec3 lightDir = normalize(vec3(0.35, 0.72, 0.58));
+    float spec = pow(max(dot(reflect(-viewDir, normal), lightDir), 0.0), 36.0);
 
-    float n = noise(normal * 3.6 + vec3(uTime * 0.42, uTime * 0.26, uMorph));
-    float n2 = noise(normal * 7.5 - vec3(uTime * 0.18, uMorph, uTime * 0.31));
-    float pulse = 0.58 + 0.42 * sin(uTime * 1.45 + n * 6.2831);
-    float bands = smoothstep(0.35, 0.75, fract(n2 * 2.4 + uTime * 0.22));
-    float energy = smoothstep(0.55, 0.95, fresnel) * (0.35 + bands * 0.65);
+    vec3 deep = vec3(0.02, 0.06, 0.1);
+    vec3 body = mix(deep, uColorCore, 0.46 + flow * 0.16);
+    vec3 color = mix(body, uColorRim, rim * 0.5);
+    color += uColorCore * core * 0.28;
+    color += vec3(0.82, 0.95, 1.0) * pow(rim, 1.4) * 0.78;
+    color += vec3(0.94, 0.98, 1.0) * spec * 0.42;
+    color += uColorRim * drift * rim * 0.1;
+    color += uColorRim * uMorph * rim * 0.1;
 
-    vec3 color = mix(uColorCore, uColorRim, fresnel * 0.85 + n * 0.15);
-    color += uColorRim * fresnel * (0.45 + uMorph * 0.4);
-    color += vec3(0.14, 0.32, 0.38) * n * pulse;
-    color += vec3(0.55, 0.85, 0.95) * energy * 0.55;
-    color *= 0.9 + pulse * 0.14;
-
-    float alpha = 0.86 + fresnel * 0.12 + energy * 0.06;
+    float alpha = 0.84 + rim * 0.14;
     gl_FragColor = vec4(color, alpha);
   }
 `
@@ -190,6 +192,8 @@ function ShaderCore({
   const groupRef = useRef<THREE.Group>(null)
   const shellRef = useRef<THREE.Mesh>(null)
   const latticeRef = useRef<THREE.Mesh>(null)
+  const ringRef = useRef<THREE.Mesh>(null)
+  const ringBRef = useRef<THREE.Mesh>(null)
 
   const uniforms = useMemo(
     () => ({
@@ -210,33 +214,41 @@ function ShaderCore({
     }
     if (!animate || !groupRef.current) return
 
-    const breathe = 1 + Math.sin(t * 1.25) * 0.035 + m * 0.12
+    const breathe = 1 + Math.sin(t * 0.48) * 0.012 + m * 0.06
     groupRef.current.scale.setScalar(breathe)
 
     if (shellRef.current) {
-      shellRef.current.rotation.y = t * 0.16
-      shellRef.current.rotation.z = Math.sin(t * 0.3) * 0.12
-      shellRef.current.scale.setScalar(1 + m * 0.25)
+      shellRef.current.rotation.y = t * 0.08
+      shellRef.current.rotation.z = Math.sin(t * 0.18) * 0.06
+      shellRef.current.scale.setScalar(1 + m * 0.16)
     }
     if (latticeRef.current) {
-      latticeRef.current.rotation.y = -t * 0.22
-      latticeRef.current.rotation.x = t * 0.08 + m * 0.4
+      latticeRef.current.rotation.y = -t * 0.1
+      latticeRef.current.rotation.x = t * 0.04 + m * 0.28
+    }
+    if (ringRef.current) {
+      ringRef.current.rotation.z = t * 0.045
+      ringRef.current.rotation.x = 1.15 + Math.sin(t * 0.1) * 0.03
+    }
+    if (ringBRef.current) {
+      ringBRef.current.rotation.z = -t * 0.032
+      ringBRef.current.rotation.y = 0.7 + Math.sin(t * 0.08) * 0.025
     }
   })
 
   return (
     <group ref={groupRef}>
       {/* Soft bloom sprites: luminous but controlled */}
-      <GlowSprite color="#7dd3e8" scale={4.1} opacity={0.62} />
-      <GlowSprite color="#d484b5" scale={3.1} opacity={0.46} />
-      <GlowSprite color="#e8f7fc" scale={1.55} opacity={0.74} />
+      <GlowSprite color="#7dd3e8" scale={3.6} opacity={0.52} />
+      <GlowSprite color="#d484b5" scale={2.6} opacity={0.3} />
+      <GlowSprite color="#e8f7fc" scale={1.5} opacity={0.64} />
 
       <mesh ref={shellRef}>
         <sphereGeometry args={[0.9, 48, 48]} />
         <meshBasicMaterial
           color="#d484b5"
           transparent
-          opacity={0.12}
+          opacity={0.06}
           depthWrite={false}
           toneMapped={false}
         />
@@ -246,14 +258,14 @@ function ShaderCore({
         <meshBasicMaterial
           color="#5eb8cc"
           transparent
-          opacity={0.07}
+          opacity={0.035}
           depthWrite={false}
           toneMapped={false}
         />
       </mesh>
 
       <mesh>
-        <icosahedronGeometry args={[0.52, 3]} />
+        <icosahedronGeometry args={[0.52, 4]} />
         <shaderMaterial
           ref={matRef}
           vertexShader={coreVertex}
@@ -264,13 +276,35 @@ function ShaderCore({
         />
       </mesh>
 
+      <mesh ref={ringRef} rotation={[1.15, 0.2, 0]}>
+        <torusGeometry args={[0.78, 0.007, 10, 128]} />
+        <meshBasicMaterial
+          color="#b7eef8"
+          transparent
+          opacity={0.62}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+      <mesh ref={ringBRef} rotation={[0.35, 0.85, -0.4]}>
+        <torusGeometry args={[0.96, 0.0045, 8, 140]} />
+        <meshBasicMaterial
+          color="#e7c3d6"
+          transparent
+          opacity={0.34}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
       <mesh ref={latticeRef}>
-        <icosahedronGeometry args={[0.46, 1]} />
+        <icosahedronGeometry args={[0.455, 2]} />
         <meshBasicMaterial
           color="#8ad4e6"
           wireframe
           transparent
-          opacity={0.45}
+          opacity={0.14}
           depthWrite={false}
           toneMapped={false}
         />
@@ -330,16 +364,8 @@ function NeuralNetwork({
       nodesRef.current.children.forEach((child, i) => {
         const node = nodes[i]
         if (!node || !(child instanceof THREE.Mesh)) return
-        const pulse = 1 + Math.sin(t * node.speed + node.phase) * (0.1 + m * 0.08)
+        const pulse = 1 + Math.sin(t * node.speed * 0.7 + node.phase) * (0.03 + m * 0.02)
         child.scale.setScalar(pulse)
-      })
-    }
-    if (tubesRef.current) {
-      tubesRef.current.children.forEach((child, i) => {
-        if (!(child instanceof THREE.Mesh)) return
-        const mat = child.material as THREE.MeshBasicMaterial
-        const base = tubes[i]?.opacity ?? 0.3
-        mat.opacity = base * (0.75 + 0.25 * Math.sin(t * 1.8 + i * 0.7))
       })
     }
   })
@@ -395,13 +421,13 @@ function DataFlows({
     const meta = Array.from({ length: count }, (_, i) => ({
       linkIndex: i % Math.max(links.length, 1),
       offset: (i * 0.17) % 1,
-      speed: 0.12 + (i % 6) * 0.035,
+      speed: 0.038 + (i % 6) * 0.008,
     }))
     const pulsePositions = new Float32Array(pulseCount * 3)
     const pulseMeta = Array.from({ length: pulseCount }, (_, i) => ({
       linkIndex: (i * 3) % Math.max(links.length, 1),
       offset: (i * 0.29) % 1,
-      speed: 0.08 + (i % 4) * 0.02,
+      speed: 0.028 + (i % 4) * 0.007,
     }))
     return { positions, meta, pulsePositions, pulseMeta }
   }, [count, links.length, pulseCount])
@@ -443,7 +469,7 @@ function DataFlows({
           <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.024}
+          size={0.018}
           color="#c5e8f0"
           transparent
           opacity={0.7}
@@ -461,7 +487,7 @@ function DataFlows({
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.055}
+          size={0.038}
           color="#e8f7fc"
           transparent
           opacity={0.85}
@@ -544,34 +570,36 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
 
     // Core centered in the right-panel canvas (~70-75% of page width)
     const cam = state.camera
-    const camX = 0.12 + p * 0.18
-    const camY = 0.06 + Math.sin(p * Math.PI) * 0.1
-    const camZ = 3.2 - p * 0.42
+    const camX = p * 0.08
+    const camY = 0.02 + Math.sin(p * Math.PI) * 0.08
+    const tall = state.size.height > state.size.width * 1.05
+    const camZ = (tall ? 3.62 : 3.18) - p * 0.28
     cam.position.x += (camX - cam.position.x) * 0.05
     cam.position.y += (camY - cam.position.y) * 0.05
     cam.position.z += (camZ - cam.position.z) * 0.05
-    cam.lookAt(0.08, 0.03, 0)
+    cam.lookAt(0, 0.02, 0)
 
     if (rootRef.current) {
       const compact = state.size.width < 560
-      rootRef.current.position.x = compact ? 0.28 : 0.1
-      rootRef.current.scale.setScalar((compact ? 0.98 : 1.12) + morph.current * 0.08)
-      rootRef.current.rotation.y = t * 0.04 + p * 0.55
-      rootRef.current.rotation.x = Math.sin(t * 0.22) * 0.045 + p * 0.12
-      rootRef.current.rotation.z = Math.sin(t * 0.15) * 0.02
+      const narrowDock = tall && state.size.width < 620
+      rootRef.current.position.x = narrowDock ? 0.28 : 0
+      rootRef.current.scale.setScalar((narrowDock ? 0.74 : tall ? 0.9 : compact ? 0.98 : 1.08) + morph.current * 0.06)
+      rootRef.current.rotation.y = t * 0.022 + p * 0.36
+      rootRef.current.rotation.x = Math.sin(t * 0.12) * 0.024 + p * 0.06
+      rootRef.current.rotation.z = Math.sin(t * 0.09) * 0.01
       const fade = 1 - THREE.MathUtils.smoothstep(p, 0.62, 0.9)
-      rootRef.current.scale.multiplyScalar(1 + Math.sin(t * 0.9) * 0.012)
+      rootRef.current.scale.multiplyScalar(1 + Math.sin(t * 0.7) * 0.008)
       rootRef.current.visible = fade > 0.05
       rootRef.current.position.z = -p * 0.7
     }
 
     if (parallaxRef.current) {
-      const tx = pointer.current.x * (0.26 + morph.current * 0.1)
-      const ty = pointer.current.y * 0.14
-      parallaxRef.current.rotation.y += (tx - parallaxRef.current.rotation.y) * 0.07
-      parallaxRef.current.rotation.x += (-ty - parallaxRef.current.rotation.x) * 0.07
-      parallaxRef.current.position.x += (pointer.current.x * 0.08 - parallaxRef.current.position.x) * 0.05
-      parallaxRef.current.position.y += (-pointer.current.y * 0.05 - parallaxRef.current.position.y) * 0.05
+      const tx = pointer.current.x * (0.12 + morph.current * 0.05)
+      const ty = pointer.current.y * 0.07
+      parallaxRef.current.rotation.y += (tx - parallaxRef.current.rotation.y) * 0.045
+      parallaxRef.current.rotation.x += (-ty - parallaxRef.current.rotation.x) * 0.045
+      parallaxRef.current.position.x += (pointer.current.x * 0.06 - parallaxRef.current.position.x) * 0.04
+      parallaxRef.current.position.y += (-pointer.current.y * 0.04 - parallaxRef.current.position.y) * 0.04
     }
 
     const key = state.scene.getObjectByName("key-light") as THREE.PointLight | undefined
@@ -589,7 +617,7 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
       <pointLight name="key-light" position={[0.8, 0.9, 1.8]} intensity={1.4} color="#7dd3e8" distance={8} />
 
       <group ref={parallaxRef}>
-        <group ref={rootRef} position={[0.1, 0.02, 0]} scale={1.12}>
+        <group ref={rootRef} position={[0, 0.02, 0]} scale={1.12}>
           <ShaderCore animate morph={morph} />
           <NeuralNetwork nodes={graph.nodes} links={graph.links} animate morph={morph} light={light} />
           <DataFlows
@@ -605,17 +633,31 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
   )
 }
 
-export function NeuralSceneFallback({ dense = false }: { dense?: boolean }) {
+export function NeuralSceneFallback({
+  dense = false,
+  align = "end",
+}: {
+  dense?: boolean
+  align?: "center" | "end"
+}) {
+  const cx = align === "center" ? 450 : 680
   return (
     <div
       aria-hidden
       className="absolute inset-0 overflow-hidden"
       style={{
         background:
-          "radial-gradient(ellipse 50% 48% at 72% 55%, rgba(125,211,232,0.18), transparent 58%), radial-gradient(ellipse 42% 38% at 78% 60%, rgba(212,132,181,0.14), transparent 55%), radial-gradient(ellipse 35% 32% at 85% 70%, rgba(155,126,184,0.12), transparent 50%)",
+          align === "center"
+            ? "radial-gradient(ellipse 54% 52% at 50% 50%, rgba(125,211,232,0.34), transparent 64%), radial-gradient(ellipse 42% 38% at 50% 54%, rgba(212,132,181,0.2), transparent 60%)"
+            : "radial-gradient(ellipse 50% 48% at 72% 55%, rgba(125,211,232,0.18), transparent 58%), radial-gradient(ellipse 42% 38% at 78% 60%, rgba(212,132,181,0.14), transparent 55%), radial-gradient(ellipse 35% 32% at 85% 70%, rgba(155,126,184,0.12), transparent 50%)",
       }}
     >
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 900 700" fill="none" preserveAspectRatio="xMaxYMid slice">
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 900 700"
+          fill="none"
+          preserveAspectRatio={align === "center" ? "xMidYMid meet" : "xMaxYMid slice"}
+        >
         <defs>
           <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#f4fbff" stopOpacity="0.9" />
@@ -634,36 +676,37 @@ export function NeuralSceneFallback({ dense = false }: { dense?: boolean }) {
             <stop offset="100%" stopColor="#9b7eb8" stopOpacity="0" />
           </linearGradient>
           <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="8" />
+            <feGaussianBlur stdDeviation={align === "center" ? 4 : 8} />
           </filter>
         </defs>
 
-        <circle cx="680" cy="380" r="110" fill="url(#coreGlow)" opacity="0.55" filter="url(#softBlur)" />
-        <circle cx="680" cy="380" r="68" stroke="#9b7eb8" strokeOpacity="0.28" strokeWidth="1" />
-        <circle cx="680" cy="380" r="44" stroke="#7dd3e8" strokeOpacity="0.35" strokeWidth="0.9" />
-        <circle cx="680" cy="380" r="20" fill="#7dd3e8" fillOpacity="0.75" />
-        <circle cx="680" cy="380" r="7" fill="#f4fbff" />
+        <circle cx={cx} cy="380" r="118" fill="url(#coreGlow)" opacity="0.78" filter="url(#softBlur)" />
+        <ellipse cx={cx} cy="380" rx="112" ry="44" stroke="#d484b5" strokeOpacity="0.55" strokeWidth="1.3" transform={`rotate(-18 ${cx} 380)`} />
+        <circle cx={cx} cy="380" r="74" stroke="#9b7eb8" strokeOpacity="0.5" strokeWidth="1.2" />
+        <circle cx={cx} cy="380" r="48" stroke="#7dd3e8" strokeOpacity="0.75" strokeWidth="1.3" />
+        <circle cx={cx} cy="380" r="22" fill="#7dd3e8" fillOpacity="0.9" />
+        <circle cx={cx} cy="380" r="7" fill="#f4fbff" />
 
-        <path d="M680 380 C600 280, 560 250, 520 270" stroke="url(#arcCyan)" strokeWidth="0.9" />
-        <path d="M680 380 C760 290, 820 300, 850 350" stroke="url(#arcMag)" strokeWidth="0.9" />
-        <path d="M680 380 C620 460, 580 520, 540 545" stroke="url(#arcMag)" strokeWidth="0.8" />
-        <path d="M680 380 C750 450, 800 500, 835 530" stroke="url(#arcCyan)" strokeWidth="0.8" />
-        <path d="M680 380 C640 340, 600 350, 575 400" stroke="url(#arcCyan)" strokeWidth="0.7" />
-        <path d="M680 380 C735 410, 770 380, 805 340" stroke="url(#arcMag)" strokeWidth="0.7" />
+        <path d={`M${cx} 380 C${cx - 80} 280, ${cx - 120} 250, ${cx - 160} 270`} stroke="url(#arcCyan)" strokeWidth="0.9" />
+        <path d={`M${cx} 380 C${cx + 80} 290, ${cx + 140} 300, ${cx + 170} 350`} stroke="url(#arcMag)" strokeWidth="0.9" />
+        <path d={`M${cx} 380 C${cx - 60} 460, ${cx - 100} 520, ${cx - 140} 545`} stroke="url(#arcMag)" strokeWidth="0.8" />
+        <path d={`M${cx} 380 C${cx + 70} 450, ${cx + 120} 500, ${cx + 155} 530`} stroke="url(#arcCyan)" strokeWidth="0.8" />
+        <path d={`M${cx} 380 C${cx - 40} 340, ${cx - 80} 350, ${cx - 105} 400`} stroke="url(#arcCyan)" strokeWidth="0.7" />
+        <path d={`M${cx} 380 C${cx + 55} 410, ${cx + 90} 380, ${cx + 125} 340`} stroke="url(#arcMag)" strokeWidth="0.7" />
         {dense && (
           <>
-            <path d="M680 380 C650 260, 700 230, 745 250" stroke="url(#arcCyan)" strokeWidth="0.6" />
-            <path d="M680 380 C705 510, 660 560, 620 575" stroke="url(#arcMag)" strokeWidth="0.6" />
+            <path d={`M${cx} 380 C${cx - 30} 260, ${cx + 20} 230, ${cx + 65} 250`} stroke="url(#arcCyan)" strokeWidth="0.6" />
+            <path d={`M${cx} 380 C${cx + 25} 510, ${cx - 20} 560, ${cx - 60} 575`} stroke="url(#arcMag)" strokeWidth="0.6" />
           </>
         )}
 
         {[
-          [520, 270, "#7dd3e8"],
-          [850, 350, "#d484b5"],
-          [540, 545, "#c48eae"],
-          [835, 530, "#7dd3e8"],
-          [575, 400, "#7ec8d8"],
-          [805, 340, "#c48eae"],
+          [cx - 160, 270, "#7dd3e8"],
+          [cx + 170, 350, "#d484b5"],
+          [cx - 140, 545, "#c48eae"],
+          [cx + 155, 530, "#7dd3e8"],
+          [cx - 105, 400, "#7ec8d8"],
+          [cx + 125, 340, "#c48eae"],
         ].map(([x, y, color], i) => (
           <g key={i}>
             <circle cx={x as number} cy={y as number} r="3.5" fill={color as string} fillOpacity="0.85" />
@@ -684,7 +727,7 @@ export function ExperienceCanvas({ quality, scrollProgress, active = true }: Exp
     <Canvas
       dpr={dpr}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0.12, 0.06, 3.2], fov: 38, near: 0.1, far: 40 }}
+      camera={{ position: [0, 0.02, 3.35], fov: 38, near: 0.1, far: 40 }}
       gl={{
         antialias: true,
         alpha: true,

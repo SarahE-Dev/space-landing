@@ -11,6 +11,7 @@ export const siteConfig = {
     "I build websites, applications, and AI systems that help people learn, work, and manage their businesses.",
   supporting:
     "Freelance AI and software engineer building voice assistants, RAG systems, education platforms, and polished full-stack products from prototype to production.",
+  heroSupport: "Freelance AI and software engineer.",
   metaDescription:
     "Sarah Eatherly is a Tennessee-based freelance engineer building websites, web apps, and AI systems: voice assistants, RAG, education platforms, and workflow automation.",
 }
@@ -43,26 +44,22 @@ export const processSteps = [
   {
     step: "01",
     title: "Discover",
-    description:
-      "Clarify the business goal, users, and constraints. Align on what success looks like before writing code.",
+    description: "Clarify the goal, users, and constraints before writing code.",
   },
   {
     step: "02",
     title: "Prototype",
-    description:
-      "Ship a focused prototype fast, so you can click through the experience and course-correct early.",
+    description: "Ship a focused prototype so you can course-correct early.",
   },
   {
     step: "03",
     title: "Build",
-    description:
-      "Implement production layers around AI and product: retrieval, tools, conversation state, evaluation, and deployment.",
+    description: "Build the production layers around the product and AI system.",
   },
   {
     step: "04",
     title: "Launch & iterate",
-    description:
-      "Deploy, gather feedback (including independent beta feedback when it matters), and refine with a clear handoff.",
+    description: "Deploy, gather feedback, and hand off clearly.",
   },
 ]
 

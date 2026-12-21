@@ -87,7 +87,7 @@ body {
       linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
       linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
     background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black 10%, transparent 72%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 34%, black 10%, transparent 72%);
   }
 
   .site-grid-drift {
@@ -111,15 +111,15 @@ body {
 
   .diagram-flow {
     stroke-dasharray: 6 8;
-    animation: diagram-flow 1.8s linear infinite;
+    animation: diagram-flow 4.6s linear infinite;
   }
 
   .section-rule-beam {
-    animation: rule-beam 7s linear infinite;
+    animation: rule-beam 9s ease-in-out infinite;
   }
 
   .timeline-pulse {
-    animation: timeline-pulse 3.6s linear infinite;
+    animation: timeline-pulse 7.4s ease-in-out infinite;
   }
 
   @keyframes diagram-flow {

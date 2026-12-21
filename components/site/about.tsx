@@ -8,11 +8,6 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import SectionHeading from "./section-heading"
 import SignalPanel from "./signal-panel"
 
-function firstSentence(text: string) {
-  const index = text.indexOf(". ")
-  return index === -1 ? text : text.slice(0, index + 1)
-}
-
 export default function About() {
   const reducedMotion = usePrefersReducedMotion()
 
@@ -23,9 +18,7 @@ export default function About() {
         <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <SectionHeading eyebrow="About" title={aboutContent.headline} />
-            <p className="text-base leading-relaxed text-slate-300">{aboutContent.paragraphs[0]}</p>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">{aboutContent.paragraphs[1]}</p>
-            <div className="mt-8">
+            <div className="mt-2">
               <Link href={siteConfig.resumePath} download className="btn-secondary gap-2">
                 <Download className="h-4 w-4" />
                 Download resume
@@ -37,7 +30,7 @@ export default function About() {
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-4"
           >
             <SignalPanel label="Systems, retrieval, and product" />
@@ -67,9 +60,6 @@ export default function About() {
                   <p className="mt-1 text-sm font-medium tracking-tight text-white sm:text-base">
                     {item.title}
                     <span className="text-slate-400"> · {item.company}</span>
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                    {firstSentence(item.description)}
                   </p>
                 </div>
               </li>

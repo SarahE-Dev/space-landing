@@ -13,7 +13,6 @@ export default function ContactSection() {
           align="center"
           eyebrow="Contact"
           title="Let's scope your next build"
-          description="Share the problem, timeline, and what “done” looks like. I’ll reply with next steps."
         />
         <div className="grid items-start gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div>

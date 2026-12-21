@@ -10,11 +10,7 @@ export default function Pricing() {
     <section id="pricing" className="relative z-10 bg-[#05010d] section-pad px-4 sm:px-6 lg:px-8">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(168,85,247,0.07),_transparent_55%)]" />
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Pricing"
-          title="Packages that scale with you"
-          description="Clear starting points for websites and AI. Custom scopes are quoted after a free call."
-        />
+        <SectionHeading eyebrow="Pricing" title="Packages that scale with you" />
 
         <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {pricingPackages.map((pkg) => (

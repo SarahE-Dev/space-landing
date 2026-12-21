@@ -27,7 +27,7 @@ function Packet({
   )
 }
 
-export default function ServiceDiagram({ id }: { id: string }) {
+export default function ServiceDiagram({ id, tall = false }: { id: string; tall?: boolean }) {
   const reducedMotion = usePrefersReducedMotion()
   const color = stroke[id as keyof typeof stroke] ?? "#22d3ee"
   const motionClass = reducedMotion ? "" : "diagram-flow"
@@ -35,7 +35,7 @@ export default function ServiceDiagram({ id }: { id: string }) {
   return (
     <div
       aria-hidden
-      className="relative mb-5 h-44 overflow-hidden rounded-[var(--radius-sm)] border border-white/[0.1] bg-[#070414]"
+      className={`relative overflow-hidden rounded-[var(--radius-sm)] border border-white/[0.1] bg-[#070414] ${tall ? "h-64 sm:h-80 [@media(max-height:700px)]:h-36" : "mb-5 h-44"}`}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_42%,rgba(34,211,238,0.16),transparent_46%),radial-gradient(circle_at_18%_80%,rgba(255,45,149,0.1),transparent_42%)]" />
       <svg viewBox="0 0 320 148" className="relative h-full w-full" fill="none">
@@ -67,8 +67,8 @@ export default function ServiceDiagram({ id }: { id: string }) {
             <path className={motionClass} d="M248 78 C268 78, 268 108, 286 108" stroke={`url(#fade-${id})`} strokeWidth="1.4" />
             <circle cx="286" cy="48" r="9" stroke={color} strokeOpacity="0.85" />
             <circle cx="286" cy="108" r="9" stroke="#ff2d95" strokeOpacity="0.8" />
-            <Packet path="M190 78 H286" color="#e8f7fc" dur="2.2s" reduced={reducedMotion} />
-            <Packet path="M248 78 C268 78, 268 48, 286 48" color="#22d3ee" dur="2.8s" reduced={reducedMotion} />
+            <Packet path="M190 78 H286" color="#e8f7fc" dur="3.4s" reduced={reducedMotion} />
+            <Packet path="M248 78 C268 78, 268 48, 286 48" color="#22d3ee" dur="4.1s" reduced={reducedMotion} />
           </>
         )}
 
@@ -88,8 +88,8 @@ export default function ServiceDiagram({ id }: { id: string }) {
             <path className={motionClass} d="M246 76 H272" stroke={`url(#fade-${id})`} strokeWidth="1.6" />
             <circle cx="286" cy="76" r="12" stroke="#ff2d95" strokeOpacity="0.8" />
             <circle cx="286" cy="76" r="4" fill="#ff2d95" />
-            <Packet path="M110 76 H138" color="#e8f7fc" dur="1.8s" reduced={reducedMotion} />
-            <Packet path="M246 76 H286" color="#22d3ee" dur="2.1s" reduced={reducedMotion} />
+            <Packet path="M110 76 H138" color="#e8f7fc" dur="3.2s" reduced={reducedMotion} />
+            <Packet path="M246 76 H286" color="#22d3ee" dur="3.6s" reduced={reducedMotion} />
           </>
         )}
 
@@ -105,9 +105,9 @@ export default function ServiceDiagram({ id }: { id: string }) {
             <circle cx="278" cy="74" r="12" stroke="#22d3ee" strokeOpacity="0.85" />
             <circle cx="258" cy="104" r="12" stroke="#ff2d95" strokeOpacity="0.85" />
             <path d="M236 74 L248 52 M236 74 H266 M236 74 L248 98" stroke={color} strokeOpacity="0.55" />
-            <Packet path="M70 74 H118" color="#ff2d95" dur="1.7s" reduced={reducedMotion} />
-            <Packet path="M196 74 H278" color="#e8f7fc" dur="2.3s" reduced={reducedMotion} />
-            <Packet path="M236 74 L258 46" color="#a855f7" dur="2.6s" reduced={reducedMotion} />
+            <Packet path="M70 74 H118" color="#ff2d95" dur="3.1s" reduced={reducedMotion} />
+            <Packet path="M196 74 H278" color="#e8f7fc" dur="3.8s" reduced={reducedMotion} />
+            <Packet path="M236 74 L258 46" color="#a855f7" dur="4.2s" reduced={reducedMotion} />
           </>
         )}
       </svg>

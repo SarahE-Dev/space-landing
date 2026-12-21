@@ -13,7 +13,7 @@ import SectionRule from "@/components/site/section-rule"
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#05010d] text-slate-100">
+    <div className="relative min-h-screen overflow-x-clip bg-[#05010d] text-slate-100">
       <AmbientGrid />
       <SiteExperience />
       <div className="relative z-10 isolate">

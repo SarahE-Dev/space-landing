@@ -21,7 +21,7 @@ export default function SectionHeading({
 
   return (
     <motion.div
-      className={`mb-12 max-w-2xl md:mb-14 ${alignClass}`}
+      className={`mb-8 max-w-2xl ${alignClass}`}
       initial={reducedMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
