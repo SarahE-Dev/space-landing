@@ -58,7 +58,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/[0.12] pt-5 text-xs text-slate-500">
+        <div className="mt-8 border-t border-white/[0.12] pt-5 text-xs text-slate-400">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}
           </p>

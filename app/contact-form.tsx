@@ -101,7 +101,7 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
   const fieldClass = "field"
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl rounded-[var(--radius)] border border-white/[0.12] bg-white/[0.02] p-5 sm:p-8">
       {!compactHeader && (
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
@@ -173,7 +173,7 @@ export function ContactForm({ compactHeader = false }: { compactHeader?: boolean
               onFocus={() => setFocusedField("subject")}
               onBlur={() => setFocusedField(null)}
               className={`${fieldClass} pl-10 ${focusedField === "subject" ? "border-cyan-400/70" : ""}`}
-              placeholder="Website, AI assistant, automation…"
+                placeholder="Website, AI assistant, automation"
             />
           </div>
         </div>

@@ -16,8 +16,11 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#05010d] text-slate-100">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SiteNav />
-      <main className="px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+      <main id="main" className="px-4 pb-20 pt-28 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-cyan-300">
             Projects

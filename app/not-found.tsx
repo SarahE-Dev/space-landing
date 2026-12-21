@@ -5,8 +5,11 @@ import SiteFooter from "@/components/site/site-footer"
 export default function NotFound() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#05010d] text-slate-100">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SiteNav />
-      <main className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col items-start justify-center px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+      <main id="main" className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col items-start justify-center px-4 pb-20 pt-28 sm:px-6 lg:px-8">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(34,211,238,0.12),transparent_50%),radial-gradient(ellipse_at_70%_60%,rgba(255,45,149,0.1),transparent_45%)]"

@@ -18,16 +18,36 @@ export default function SiteExperience() {
   const quality = useWebGLQuality()
   const scrollProgress = useRef(0)
   const [opacity, setOpacity] = useState(1)
+  const [ready, setReady] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
+
+  useEffect(() => {
+    if (quality === "none") return
+    let idle = 0
+    const start = () => setReady(true)
+    if (typeof window.requestIdleCallback === "function") {
+      idle = window.requestIdleCallback(start, { timeout: 700 })
+    } else {
+      idle = window.setTimeout(start, 180)
+    }
+    const onVisibility = () => setPageVisible(document.visibilityState === "visible")
+    document.addEventListener("visibilitychange", onVisibility)
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle)
+      document.removeEventListener("visibilitychange", onVisibility)
+    }
+  }, [quality])
 
   useEffect(() => {
     if (quality === "none") return
     let frame = 0
     const update = () => {
       frame = 0
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      scrollProgress.current = Math.min(1, Math.max(0, window.scrollY / max))
+      // Drive the scene from hero scroll so motion stays purposeful while it is visible.
+      scrollProgress.current = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)))
 
-      const t = window.scrollY / Math.max(1, window.innerHeight * 0.7)
+      const t = window.scrollY / Math.max(1, window.innerHeight * 0.72)
       setOpacity(Math.max(0, 1 - t))
     }
     const onScroll = () => {
@@ -50,15 +70,21 @@ export default function SiteExperience() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-y-0 right-0 z-0 hidden w-[56%] md:block lg:w-[54%] xl:w-[52%]"
-      style={{ opacity, transition: "opacity 100ms linear" }}
+      className="pointer-events-none fixed inset-y-0 right-0 z-0 hidden w-[50%] md:block lg:w-[48%] xl:w-[50%]"
+      style={{ opacity: ready ? opacity : 0, transition: "opacity 700ms ease" }}
     >
       <div className="absolute inset-0">
-        <ExperienceCanvas quality={quality} scrollProgress={scrollProgress} />
+        {ready ? (
+          <ExperienceCanvas
+            quality={quality}
+            scrollProgress={scrollProgress}
+            active={pageVisible}
+          />
+        ) : null}
       </div>
       {/* Soft dissolve into the text column: no hard panel edge */}
       <div
-        className="absolute inset-y-0 left-0 z-[1] w-[48%] max-w-[280px]"
+        className="absolute inset-y-0 left-0 z-[1] w-[56%] max-w-[320px]"
         style={{
           background:
             "linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.92) 22%, rgba(5,1,13,0.55) 52%, rgba(5,1,13,0.18) 78%, transparent 100%)",

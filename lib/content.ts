@@ -386,8 +386,15 @@ export const experience = [
   },
 ]
 
-/** Placeholders: draft site had no testimonials; do not invent quotes */
-export const testimonials = [
+/** Confirmed client quotes only. Leave empty until Sarah provides real testimonials. */
+export const testimonials: {
+  quote: string
+  name: string
+  role: string
+}[] = []
+
+/** Draft placeholders retained for confirmation. Not rendered on the public site. */
+export const testimonialPlaceholders = [
   {
     quote:
       "[TESTIMONIAL: confirm with Sarah: quote about clarity, delivery speed, or AI quality]",

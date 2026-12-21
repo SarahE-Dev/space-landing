@@ -7,7 +7,6 @@ import CaseStudies from "@/components/site/case-studies"
 import Pricing from "@/components/site/pricing"
 import Process from "@/components/site/process"
 import About from "@/components/site/about"
-import Testimonials from "@/components/site/testimonials"
 import ContactSection from "@/components/site/contact-section"
 import SiteFooter from "@/components/site/site-footer"
 
@@ -17,15 +16,17 @@ export default function HomePage() {
       <AmbientGrid />
       <SiteExperience />
       <div className="relative z-10 isolate">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <SiteNav />
-        <main>
+        <main id="main">
           <Hero />
           <Services />
           <CaseStudies />
           <Pricing />
           <Process />
           <About />
-          <Testimonials />
           <ContactSection />
         </main>
         <SiteFooter />

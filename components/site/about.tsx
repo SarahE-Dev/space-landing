@@ -74,7 +74,7 @@ export default function About() {
                     {item.title}
                     <span className="text-slate-400"> · {item.company}</span>
                   </p>
-                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
                     {item.description}
                   </p>
                 </div>

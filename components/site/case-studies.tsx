@@ -9,6 +9,11 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import SectionHeading from "./section-heading"
 import { CaseStudyRibbon } from "./section-accent"
 
+/** Public results keep the confirmed qualitative outcome. Metric tokens stay in source until confirmed. */
+function publicResult(result: string) {
+  return result.replace(/\s*\[[^\]]+\]/g, "").trim()
+}
+
 export default function CaseStudies() {
   const reducedMotion = usePrefersReducedMotion()
 
@@ -71,7 +76,7 @@ export default function CaseStudies() {
                   </div>
                   <div>
                     <dt className="font-medium text-cyan-300">Result</dt>
-                    <dd className="mt-1 text-slate-300">{study.result}</dd>
+                    <dd className="mt-1 text-slate-300">{publicResult(study.result)}</dd>
                   </div>
                 </dl>
 

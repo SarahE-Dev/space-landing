@@ -30,7 +30,7 @@ export default function Hero() {
         style={{
           background: isMobile
             ? "radial-gradient(ellipse 70% 50% at 85% 78%, rgba(125,211,232,0.14), transparent 55%), radial-gradient(ellipse 80% 55% at 90% 100%, rgba(88,28,135,0.28), transparent 50%), linear-gradient(180deg, #05010d 0%, #0a0618 50%, #070312 100%)"
-            : "radial-gradient(ellipse 55% 50% at 12% 24%, rgba(125,211,232,0.1), transparent 55%), radial-gradient(ellipse 40% 45% at 78% 48%, rgba(212,132,181,0.05), transparent 60%), linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.98) 28%, rgba(5,1,13,0.88) 42%, rgba(5,1,13,0.55) 52%, rgba(5,1,13,0.18) 62%, transparent 74%)",
+            : "radial-gradient(ellipse 55% 50% at 12% 24%, rgba(125,211,232,0.1), transparent 55%), radial-gradient(ellipse 40% 45% at 78% 48%, rgba(212,132,181,0.05), transparent 60%), linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.98) 28%, rgba(5,1,13,0.9) 44%, rgba(5,1,13,0.62) 54%, rgba(5,1,13,0.2) 64%, transparent 76%)",
         }}
       />
       <div
@@ -47,8 +47,8 @@ export default function Hero() {
         <div
           className={`pointer-events-none absolute z-0 ${
             isMobile
-              ? "bottom-[-10%] right-[-24%] h-[34%] w-[68%] opacity-55"
-              : "inset-y-0 right-0 left-[42%] opacity-90"
+              ? "bottom-[-4%] right-[-16%] h-[22%] w-[52%] opacity-60"
+              : "inset-y-0 right-0 left-[46%] opacity-90"
           }`}
         >
           <ExperienceFallback />
@@ -58,57 +58,58 @@ export default function Hero() {
       {isMobile && (
         <div
           aria-hidden
-          className="absolute inset-x-0 top-0 z-[1] h-[78%] bg-gradient-to-b from-[#05010d] via-[#05010d]/94 to-transparent"
+          className="absolute inset-x-0 top-0 z-[1] h-[78%] bg-gradient-to-b from-[#05010d] via-[#05010d]/96 to-transparent"
         />
       )}
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-center px-4 pb-16 pt-8 sm:px-6 lg:px-8">
-        <div className="max-w-xl lg:max-w-[50%]">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-start px-4 pb-28 pt-10 sm:justify-center sm:px-6 sm:pb-16 sm:pt-8 lg:px-8">
+        <div className="max-w-xl lg:max-w-[48%]">
           <motion.p
-            className="font-display text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-7xl"
-            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+            className="text-sm font-medium tracking-tight text-slate-300"
+            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: easeOut }}
+            transition={{ duration: 0.55, ease: easeOut }}
           >
-            <span className="bg-gradient-to-r from-cyan-200 via-white to-fuchsia-200 bg-clip-text text-transparent">
-              {siteConfig.name}
-            </span>
+            {siteConfig.name}
           </motion.p>
 
           <motion.h1
-            className="mt-5 max-w-xl text-balance text-xl font-medium leading-snug tracking-tight text-slate-50 sm:text-2xl md:text-3xl"
+            className="mt-4 max-w-xl text-balance font-display text-[2.15rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl md:text-[3.15rem] lg:text-[3.35rem]"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: easeOut }}
+            transition={{ duration: 0.75, delay: 0.08, ease: easeOut }}
           >
             {siteConfig.tagline}
           </motion.h1>
 
           <motion.p
-            className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-slate-300 sm:text-lg"
+            className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-slate-300 sm:text-lg"
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: easeOut }}
+            transition={{ duration: 0.7, delay: 0.18, ease: easeOut }}
           >
             {siteConfig.supporting}
           </motion.p>
           <motion.p
-            className="mt-3 text-sm font-medium uppercase tracking-[0.18em] text-cyan-300"
+            className="mt-4 text-sm text-slate-400"
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.55, delay: 0.3 }}
+            transition={{ duration: 0.55, delay: 0.28 }}
           >
-            Based in {siteConfig.location}
+            Based in {siteConfig.location}. Selected work with Fair Chance Futures, Banyan Labs, and We’ve Got Trailers.
           </motion.p>
 
           <motion.div
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.36, ease: easeOut }}
+            transition={{ duration: 0.7, delay: 0.34, ease: easeOut }}
           >
             <Link href="#contact" className="btn-primary h-12">
               Book a call
+            </Link>
+            <Link href="#work" className="btn-secondary h-12">
+              See work
             </Link>
           </motion.div>
         </div>

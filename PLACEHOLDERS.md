@@ -3,11 +3,12 @@
 These items are intentionally marked and were **not invented** as facts.
 
 ## Testimonials
-- All three homepage testimonial quotes, names, and roles  
-  (`[TESTIMONIAL: confirm with Sarah…]`, `[CLIENT NAME…]`, `[ROLE / COMPANY…]`)  
+- Three draft quotes, names, and roles are stored in `testimonialPlaceholders` in `lib/content.ts`.
+  They are not shown on the public homepage until Sarah confirms real quotes.
   Source note: neither the live site nor the draft portfolio included real testimonials.
 
 ## Result metrics (case studies)
+These tokens remain in `lib/content.ts` and are stripped from the public case-study results until Sarah confirms a measured number.
 - Frankie: `[MEASURED IMPACT METRIC: confirm with Sarah if any]`
 - HRPR: `[MEASURED IMPACT METRIC: confirm with Sarah if any]`
 - FCF Application Portal: `[MEASURED IMPACT METRIC: confirm with Sarah if any]`

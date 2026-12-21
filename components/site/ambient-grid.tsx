@@ -12,7 +12,7 @@ export default function AmbientGrid() {
       className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden md:block"
     >
       <div
-        className={`site-grid absolute inset-0 opacity-60 ${
+        className={`site-grid absolute inset-0 opacity-40 ${
           reducedMotion ? "" : "site-grid-drift"
         }`}
       />

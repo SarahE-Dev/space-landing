@@ -12,13 +12,29 @@ export default function SiteNav() {
   const isHome = pathname === "/"
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState("")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16)
+      if (!isHome) {
+        setActive(pathname === "/projects" ? "/projects" : "")
+        return
+      }
+      const ids = ["services", "work", "pricing", "about"]
+      let current = ""
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= 160 && rect.bottom > 160) current = `#${id}`
+      }
+      setActive(current)
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+  }, [isHome, pathname])
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
@@ -36,7 +52,8 @@ export default function SiteNav() {
     setOpen(false)
     if (href.startsWith("#") && isHome) {
       const el = document.querySelector(href)
-      el?.scrollIntoView({ behavior: "smooth" })
+      el?.scrollIntoView({ behavior: "smooth", block: "start" })
+      setActive(href)
     }
   }
 
@@ -65,7 +82,10 @@ export default function SiteNav() {
               key={item.name}
               href={resolveHref(item.href)}
               onClick={() => handleNav(item.href)}
-              className="rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-medium tracking-tight text-slate-300 transition hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:text-cyan-200"
+              aria-current={active === item.href ? "page" : undefined}
+              className={`rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-medium tracking-tight transition hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:text-cyan-200 ${
+                active === item.href ? "bg-white/[0.05] text-white" : "text-slate-300"
+              }`}
             >
               {item.name}
             </Link>

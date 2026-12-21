@@ -498,10 +498,10 @@ function DriftField({ count, animate }: { count: number; animate: boolean }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.012}
+        size={0.01}
         color="#9b7eb8"
         transparent
-        opacity={0.4}
+        opacity={0.28}
         depthWrite={false}
         sizeAttenuation
         blending={THREE.AdditiveBlending}
@@ -514,6 +514,7 @@ function DriftField({ count, animate }: { count: number; animate: boolean }) {
 export type ExperienceProps = {
   quality: Exclude<WebGLQuality, "none">
   scrollProgress: React.MutableRefObject<number>
+  active?: boolean
 }
 
 function SceneContent({ quality, scrollProgress }: ExperienceProps) {
@@ -543,17 +544,17 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
 
     // Core centered in the right-panel canvas (~70-75% of page width)
     const cam = state.camera
-    const camX = 0.12 + p * 0.25
-    const camY = 0.06 + Math.sin(p * Math.PI) * 0.18
-    const camZ = 3.2 - p * 0.75
+    const camX = 0.12 + p * 0.18
+    const camY = 0.06 + Math.sin(p * Math.PI) * 0.1
+    const camZ = 3.2 - p * 0.42
     cam.position.x += (camX - cam.position.x) * 0.05
     cam.position.y += (camY - cam.position.y) * 0.05
     cam.position.z += (camZ - cam.position.z) * 0.05
     cam.lookAt(0.08, 0.03, 0)
 
     if (rootRef.current) {
-      rootRef.current.rotation.y = t * 0.045 + p * 0.9
-      rootRef.current.rotation.x = Math.sin(t * 0.22) * 0.05 + p * 0.18
+      rootRef.current.rotation.y = t * 0.04 + p * 0.55
+      rootRef.current.rotation.x = Math.sin(t * 0.22) * 0.045 + p * 0.12
       rootRef.current.rotation.z = Math.sin(t * 0.15) * 0.02
       const fade = 1 - THREE.MathUtils.smoothstep(p, 0.62, 0.9)
       rootRef.current.scale.setScalar(1 + morph.current * 0.1 + Math.sin(t * 0.9) * 0.012)
@@ -585,7 +586,7 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
       <pointLight name="key-light" position={[0.8, 0.9, 1.8]} intensity={1.4} color="#7dd3e8" distance={8} />
 
       <group ref={parallaxRef}>
-        <group ref={rootRef} position={[0.08, 0.03, 0]} scale={1.02}>
+        <group ref={rootRef} position={[0.22, 0.03, 0]} scale={0.96}>
           <ShaderCore animate morph={morph} />
           <NeuralNetwork nodes={graph.nodes} links={graph.links} animate morph={morph} light={light} />
           <DataFlows
@@ -594,7 +595,7 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
             morph={morph}
             count={light ? 28 : 52}
           />
-          <DriftField count={light ? 36 : 70} animate />
+          <DriftField count={light ? 24 : 42} animate />
         </group>
       </group>
     </>
@@ -672,13 +673,14 @@ export function NeuralSceneFallback({ dense = false }: { dense?: boolean }) {
 }
 
 /** Full interactive experience canvas (desktop / low tier). */
-export function ExperienceCanvas({ quality, scrollProgress }: ExperienceProps) {
+export function ExperienceCanvas({ quality, scrollProgress, active = true }: ExperienceProps) {
   // Match device pixel ratio (capped at 2) so the core stays crisp
   const dpr: [number, number] = quality === "high" ? [1, 2] : [1, 1.75]
 
   return (
     <Canvas
       dpr={dpr}
+      frameloop={active ? "always" : "never"}
       camera={{ position: [0.12, 0.06, 3.2], fov: 38, near: 0.1, far: 40 }}
       gl={{
         antialias: true,

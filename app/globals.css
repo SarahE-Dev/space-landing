@@ -9,7 +9,7 @@
   --magenta: #ff2d95;
   --violet: #a855f7;
   --text: #e8edf7;
-  --muted: #a8b3c7;
+  --muted: #b7c0d1;
   --border: rgba(255, 255, 255, 0.14);
   /* Crisp technical radius: chips/inputs 6px, buttons 8px, cards/panels 12px */
   --radius-xs: 0.375rem;
@@ -75,7 +75,11 @@ body {
   }
 
   .field {
-    @apply w-full rounded-[var(--radius-xs)] border border-white/[0.14] bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/60 focus:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/40;
+    @apply w-full rounded-[var(--radius-xs)] border border-white/[0.14] bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/40;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-[var(--radius-sm)] focus:bg-cyan-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950;
   }
 
   .site-grid {
@@ -119,7 +123,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #22d3ee, #ff2d95);
+  background: rgba(34, 211, 238, 0.45);
   border-radius: var(--radius-sm);
 }
 
@@ -127,7 +131,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   scrollbar-width: thin;
-  scrollbar-color: #22d3ee rgba(5, 1, 13, 0.8);
+  scrollbar-color: rgba(34, 211, 238, 0.45) rgba(5, 1, 13, 0.8);
 }
 
 ::selection {
