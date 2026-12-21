@@ -14,28 +14,32 @@ export default function Process() {
         <SectionHeading
           eyebrow="How I work"
           title="A clear path from idea to launch"
-          description="Straightforward collaboration for business owners who want momentum without mystery."
+          description="Four steps, from the first call to a clean handoff."
         />
 
-        <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          <div
+        <ol className="relative grid gap-5 lg:grid-cols-4">
+          <motion.div
             aria-hidden
-            className="pointer-events-none absolute left-0 right-0 top-0 hidden h-px bg-gradient-to-r from-cyan-400/40 via-fuchsia-400/35 to-violet-400/30 lg:block"
+            className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px origin-left bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-violet-400 lg:block"
+            initial={reducedMotion ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           />
           {processSteps.map((step, index) => (
             <motion.li
               key={step.step}
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="relative border-t border-white/10 pt-5 lg:border-t-0 lg:pt-6"
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="surface relative p-5"
             >
-              <span className="font-display text-2xl text-fuchsia-400/90">{step.step}</span>
-              <h3 className="mt-3 font-display text-lg text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                {step.description}
-              </p>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-cyan-400/30 bg-cyan-400/10 font-display text-sm text-cyan-200">
+                {step.step}
+              </span>
+              <h3 className="mt-4 font-display text-lg text-white">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{step.description}</p>
             </motion.li>
           ))}
         </ol>

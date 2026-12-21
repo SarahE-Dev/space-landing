@@ -70,7 +70,7 @@ export default function SiteExperience() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-y-0 right-0 z-0 hidden w-[50%] md:block lg:w-[48%] xl:w-[50%]"
+      className="pointer-events-none fixed inset-y-0 right-0 z-0 hidden w-[54%] md:block lg:w-[52%] xl:w-[54%]"
       style={{ opacity: ready ? opacity : 0, transition: "opacity 700ms ease" }}
     >
       <div className="absolute inset-0">

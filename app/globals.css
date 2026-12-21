@@ -109,6 +109,37 @@ body {
     }
   }
 
+  .diagram-flow {
+    stroke-dasharray: 6 8;
+    animation: diagram-flow 1.8s linear infinite;
+  }
+
+  .section-rule-beam {
+    animation: rule-beam 7s linear infinite;
+  }
+
+  @keyframes diagram-flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
+  @keyframes rule-beam {
+    from {
+      transform: translateX(-120%);
+    }
+    to {
+      transform: translateX(420%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diagram-flow,
+    .section-rule-beam {
+      animation: none;
+    }
+  }
+
   .focus-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05010d];
   }

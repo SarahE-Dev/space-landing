@@ -30,7 +30,7 @@ export default function Hero() {
         style={{
           background: isMobile
             ? "radial-gradient(ellipse 70% 50% at 85% 78%, rgba(125,211,232,0.14), transparent 55%), radial-gradient(ellipse 80% 55% at 90% 100%, rgba(88,28,135,0.28), transparent 50%), linear-gradient(180deg, #05010d 0%, #0a0618 50%, #070312 100%)"
-            : "radial-gradient(ellipse 55% 50% at 12% 24%, rgba(125,211,232,0.1), transparent 55%), radial-gradient(ellipse 40% 45% at 78% 48%, rgba(212,132,181,0.05), transparent 60%), linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.98) 28%, rgba(5,1,13,0.9) 44%, rgba(5,1,13,0.62) 54%, rgba(5,1,13,0.2) 64%, transparent 76%)",
+            : "radial-gradient(ellipse 55% 50% at 12% 24%, rgba(125,211,232,0.12), transparent 55%), radial-gradient(ellipse 46% 50% at 80% 48%, rgba(212,132,181,0.1), transparent 62%), linear-gradient(90deg, #05010d 0%, rgba(5,1,13,0.98) 26%, rgba(5,1,13,0.88) 42%, rgba(5,1,13,0.5) 54%, rgba(5,1,13,0.12) 66%, transparent 78%)",
         }}
       />
       <div
@@ -47,8 +47,8 @@ export default function Hero() {
         <div
           className={`pointer-events-none absolute z-0 ${
             isMobile
-              ? "bottom-[-4%] right-[-16%] h-[22%] w-[52%] opacity-60"
-              : "inset-y-0 right-0 left-[46%] opacity-90"
+              ? "bottom-[-2%] right-[-10%] h-[24%] w-[58%] opacity-75"
+              : "inset-y-0 right-0 left-[44%] opacity-95"
           }`}
         >
           <ExperienceFallback />

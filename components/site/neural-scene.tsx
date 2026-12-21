@@ -227,9 +227,9 @@ function ShaderCore({
   return (
     <group ref={groupRef}>
       {/* Soft bloom sprites: luminous but controlled */}
-      <GlowSprite color="#7dd3e8" scale={2.85} opacity={0.42} />
-      <GlowSprite color="#d484b5" scale={2.25} opacity={0.3} />
-      <GlowSprite color="#e8f7fc" scale={1.15} opacity={0.55} />
+      <GlowSprite color="#7dd3e8" scale={3.3} opacity={0.5} />
+      <GlowSprite color="#d484b5" scale={2.6} opacity={0.36} />
+      <GlowSprite color="#e8f7fc" scale={1.35} opacity={0.62} />
 
       <mesh ref={shellRef}>
         <sphereGeometry args={[0.9, 48, 48]} />
@@ -553,11 +553,14 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
     cam.lookAt(0.08, 0.03, 0)
 
     if (rootRef.current) {
+      const compact = state.size.width < 560
+      rootRef.current.position.x = compact ? 0.28 : 0.1
+      rootRef.current.scale.setScalar((compact ? 0.98 : 1.12) + morph.current * 0.08)
       rootRef.current.rotation.y = t * 0.04 + p * 0.55
       rootRef.current.rotation.x = Math.sin(t * 0.22) * 0.045 + p * 0.12
       rootRef.current.rotation.z = Math.sin(t * 0.15) * 0.02
       const fade = 1 - THREE.MathUtils.smoothstep(p, 0.62, 0.9)
-      rootRef.current.scale.setScalar(1 + morph.current * 0.1 + Math.sin(t * 0.9) * 0.012)
+      rootRef.current.scale.multiplyScalar(1 + Math.sin(t * 0.9) * 0.012)
       rootRef.current.visible = fade > 0.05
       rootRef.current.position.z = -p * 0.7
     }
@@ -586,14 +589,14 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
       <pointLight name="key-light" position={[0.8, 0.9, 1.8]} intensity={1.4} color="#7dd3e8" distance={8} />
 
       <group ref={parallaxRef}>
-        <group ref={rootRef} position={[0.22, 0.03, 0]} scale={0.96}>
+        <group ref={rootRef} position={[0.1, 0.02, 0]} scale={1.12}>
           <ShaderCore animate morph={morph} />
           <NeuralNetwork nodes={graph.nodes} links={graph.links} animate morph={morph} light={light} />
           <DataFlows
             links={graph.links}
             animate
             morph={morph}
-            count={light ? 28 : 52}
+            count={light ? 34 : 64}
           />
           <DriftField count={light ? 24 : 42} animate />
         </group>

@@ -9,6 +9,7 @@ import Process from "@/components/site/process"
 import About from "@/components/site/about"
 import ContactSection from "@/components/site/contact-section"
 import SiteFooter from "@/components/site/site-footer"
+import SectionRule from "@/components/site/section-rule"
 
 export default function HomePage() {
   return (
@@ -22,11 +23,17 @@ export default function HomePage() {
         <SiteNav />
         <main id="main">
           <Hero />
+          <SectionRule />
           <Services />
+          <SectionRule />
           <CaseStudies />
+          <SectionRule />
           <Pricing />
+          <SectionRule />
           <Process />
+          <SectionRule />
           <About />
+          <SectionRule />
           <ContactSection />
         </main>
         <SiteFooter />

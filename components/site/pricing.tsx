@@ -26,6 +26,14 @@ export default function Pricing() {
                     : "border-white/[0.12] bg-white/[0.02] hover:-translate-y-1 hover:border-cyan-400/25 hover:bg-white/[0.035] hover:shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
                 }`}
               >
+                <div
+                  aria-hidden
+                  className={`absolute inset-x-0 top-0 h-px ${
+                    pkg.recommended
+                      ? "bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-cyan-300"
+                      : "bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                  }`}
+                />
                 {/* Reserved badge row: identical height on every card; badge never shifts tops */}
                 <div className="mb-3 flex h-7 shrink-0 items-center">
                   {pkg.recommended ? (

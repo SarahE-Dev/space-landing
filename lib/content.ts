@@ -81,6 +81,11 @@ export const featuredCaseStudies = [
     result:
       "Beta rollout designed to gather independent feedback and prevent groupthink. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
     technologies: ["OpenAI Realtime", "FastAPI", "React", "AWS Amplify", "App Runner"],
+    highlights: [
+      "Voice interview platform with scoring and structured feedback",
+      "Analytics pipeline connecting interview data over time",
+      "Deployed on AWS Amplify and App Runner",
+    ],
     image: "/projects/frankie.webp",
     liveUrl: undefined as string | undefined,
     githubUrl: undefined as string | undefined,
@@ -99,6 +104,11 @@ export const featuredCaseStudies = [
     result:
       "Production assistant on AWS Bedrock with RAG, MCP tool discovery, and conversational memory. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
     technologies: ["AWS Bedrock", "RAG", "MCP", "Python", "ChromaDB", "Titan Embeddings"],
+    highlights: [
+      "Policy answers and real actions in one conversation",
+      "Retrieval with Titan Embeddings and ChromaDB",
+      "MCP tool discovery, moved from OpenAI to Bedrock Nova",
+    ],
     image: "/projects/hrpr-orb.webp",
     liveUrl: undefined as string | undefined,
     githubUrl: undefined as string | undefined,
@@ -117,6 +127,11 @@ export const featuredCaseStudies = [
     result:
       "End-to-end admissions assessment workflow with AI grading and Monday.com sync for staff review. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
     technologies: ["Monday.com API", "Claude", "AI assessment analysis", "Full-stack"],
+    highlights: [
+      "Applicant portal with live coding and AI prompting assessments",
+      "AI grading against question-specific rubrics",
+      "Results sync to Monday.com; staff make the decisions",
+    ],
     image: "/projects/fcf-application-portal.webp",
     liveUrl: undefined as string | undefined,
     githubUrl: undefined as string | undefined,
@@ -135,6 +150,11 @@ export const featuredCaseStudies = [
     result:
       "Launched company site with a direct customer request flow. [TRAFFIC / LEAD METRIC: confirm with Sarah if any]",
     technologies: ["Company website", "Responsive design", "Request form"],
+    highlights: [
+      "Home, About, and Contact pages",
+      "Customer request form for trailer inquiries",
+      "Separate from the trailer operations application",
+    ],
     image: "/projects/trailers-website.webp",
     liveUrl: undefined as string | undefined,
     githubUrl: undefined as string | undefined,
