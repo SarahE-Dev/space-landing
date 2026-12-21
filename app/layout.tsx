@@ -1,39 +1,68 @@
-import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Syne, Sora } from "next/font/google"
+import "./globals.css"
+import { siteConfig } from "@/lib/content"
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' })
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--font-heading' })
+const syne = Syne({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+})
+
+const sora = Sora({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+})
 
 export const metadata: Metadata = {
-  title: 'Sarah Eatherly - Software Engineer & Creative Problem Solver',
-  description: 'Passionate full-stack developer crafting innovative digital experiences with React, Next.js, TypeScript, and modern web technologies. Ready to deploy extraordinary solutions.',
-  keywords: ['Sarah Eatherly', 'Software Engineer', 'Full Stack Developer', 'React', 'Next.js', 'TypeScript', 'Web Development'],
-  authors: [{ name: 'Sarah Eatherly' }],
-  creator: 'Sarah Eatherly',
-  publisher: 'Sarah Eatherly',
-  metadataBase: new URL('https://saraheatherly.dev'),
+  title: {
+    default: `${siteConfig.name}: AI-focused freelance engineer`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.metaDescription,
+  keywords: [
+    "Sarah Eatherly",
+    "freelance AI engineer",
+    "RAG assistant",
+    "Next.js developer",
+    "web apps",
+    "AI automation",
+    "full stack developer",
+  ],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: siteConfig.url,
+  },
   icons: {
-    icon: [
-      { url: '/favicon.png?v=2', sizes: 'any' },
-    ],
-    apple: [
-      { url: '/favicon.png?v=2' },
-    ],
+    icon: [{ url: "/favicon.webp", sizes: "any" }, { url: "/favicon.png", sizes: "any" }],
+    apple: [{ url: "/favicon.png" }],
   },
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://saraheatherly.dev',
-    title: 'Sarah Eatherly - Software Engineer & Creative Problem Solver',
-    description: 'Passionate full-stack developer crafting innovative digital experiences with React, Next.js, TypeScript, and modern web technologies.',
-    siteName: 'Sarah Eatherly Portfolio',
+    type: "website",
+    locale: "en_US",
+    url: siteConfig.url,
+    title: `${siteConfig.name}: AI-focused freelance engineer`,
+    description: siteConfig.metaDescription,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} portfolio`,
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Sarah Eatherly - Software Engineer & Creative Problem Solver',
-    description: 'Passionate full-stack developer crafting innovative digital experiences with React, Next.js, TypeScript, and modern web technologies.',
-    creator: '@SarahEDev',
+    card: "summary_large_image",
+    title: `${siteConfig.name}: AI-focused freelance engineer`,
+    description: siteConfig.metaDescription,
+    creator: siteConfig.twitter,
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -46,9 +75,47 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  themeColor: "#05010d",
+  colorScheme: "dark",
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      email: siteConfig.email,
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "TN",
+        addressCountry: "US",
+      },
+      sameAs: [siteConfig.github, siteConfig.linkedin],
+      jobTitle: "Freelance Software Engineer",
+      description: siteConfig.metaDescription,
+      image: `${siteConfig.url}/og-image.jpg`,
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteConfig.url}/#service`,
+      name: `${siteConfig.name} Freelance Engineering`,
+      url: siteConfig.url,
+      image: `${siteConfig.url}/og-image.jpg`,
+      description: siteConfig.metaDescription,
+      provider: { "@id": `${siteConfig.url}/#person` },
+      areaServed: "Worldwide",
+      serviceType: [
+        "Website development",
+        "Web application development",
+        "AI assistants and automation",
+      ],
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -57,8 +124,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-sans">{children}</body>
+    <html lang="en" className={`${syne.variable} ${sora.variable}`}>
+      <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   )
 }

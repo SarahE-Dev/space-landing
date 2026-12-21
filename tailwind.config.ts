@@ -10,6 +10,10 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ["var(--font-sans)", "Sora", "sans-serif"],
+  			display: ["var(--font-display)", "Syne", "sans-serif"],
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
@@ -63,9 +67,12 @@ const config: Config = {
   			}
   		},
   		borderRadius: {
+  			sm: 'var(--radius-xs)',
+  			DEFAULT: 'var(--radius)',
+  			md: 'var(--radius-sm)',
   			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			xl: 'var(--radius)',
+  			'2xl': 'var(--radius)',
   		},
   		keyframes: {
   			'accordion-down': {
