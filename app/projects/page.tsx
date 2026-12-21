@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import SiteNav from "@/components/site/site-nav"
-import SiteFooter from "@/components/site/site-footer"
+import PageShell from "@/components/site/page-shell"
 import ProjectGrid from "@/components/site/project-grid"
 import { siteConfig } from "@/lib/content"
 
@@ -15,12 +14,8 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#05010d] text-slate-100">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <SiteNav />
-      <main id="main" className="px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+    <PageShell>
+      <div className="px-4 pb-20 pt-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-cyan-300">
             Projects
@@ -37,8 +32,7 @@ export default function ProjectsPage() {
             <ProjectGrid />
           </div>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+      </div>
+    </PageShell>
   )
 }

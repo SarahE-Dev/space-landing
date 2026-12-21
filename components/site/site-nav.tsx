@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { AnimatePresence, motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { navItems, siteConfig } from "@/lib/content"
+import { getSiteScrollTop, onSiteScroll } from "@/lib/site-scroll"
 
 export default function SiteNav() {
   const pathname = usePathname()
@@ -13,10 +14,9 @@ export default function SiteNav() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16)
+    const onScroll = () => setScrolled(getSiteScrollTop() > 16)
     onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    return onSiteScroll(onScroll)
   }, [])
 
   useEffect(() => {

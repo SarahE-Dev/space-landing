@@ -4,6 +4,7 @@ import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
 import { useWebGLQuality } from "@/hooks/use-webgl-quality"
 import { NeuralSceneFallback } from "./neural-scene"
+import { getSiteScrollTop, onSiteScroll } from "@/lib/site-scroll"
 
 const ExperienceCanvas = dynamic(
   () => import("./neural-scene").then((m) => m.ExperienceCanvas),
@@ -54,7 +55,7 @@ export default function SiteExperience() {
       const homeBottom = home?.getBoundingClientRect().bottom ?? window.innerHeight
       const fadeDistance = Math.max(1, window.innerHeight * 0.72)
       const nextOpacity = Math.min(1, Math.max(0, homeBottom / fadeDistance))
-      scrollProgress.current = Math.min(1, Math.max(0, window.scrollY / fadeDistance))
+      scrollProgress.current = Math.min(1, Math.max(0, getSiteScrollTop() / fadeDistance))
       setOpacity((prev) => (Math.abs(prev - nextOpacity) < 0.015 ? prev : nextOpacity))
 
       shell.style.left = `${stageRect.left}px`
@@ -72,11 +73,9 @@ export default function SiteExperience() {
       frame = requestAnimationFrame(update)
     }
     update()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll, { passive: true })
+    const stop = onSiteScroll(onScroll)
     return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
+      stop()
       if (frame) cancelAnimationFrame(frame)
     }
   }, [quality])

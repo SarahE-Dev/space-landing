@@ -14,7 +14,7 @@ export default function HomeFeatured() {
   return (
     <section
       id="work"
-      className="relative z-10 -mt-20 scroll-mt-16 px-4 pb-16 pt-24 sm:px-6 lg:px-8"
+      className="relative z-10 scroll-mt-6 px-4 pb-16 pt-8 sm:px-6 lg:px-8"
       style={{
         background:
           "linear-gradient(180deg, rgba(5,1,13,0) 0%, #05010d 18%, #05010d 100%)",

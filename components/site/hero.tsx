@@ -1,11 +1,13 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { siteConfig } from "@/lib/content"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { ExperienceFallback } from "./site-experience"
+import { onSiteScroll } from "@/lib/site-scroll"
 
 const easeOut = [0.22, 1, 0.36, 1] as const
 
@@ -13,9 +15,37 @@ export default function Hero() {
   const isMobile = useMediaQuery("(max-width: 767px)")
   const reducedMotion = usePrefersReducedMotion()
   const showFallback = isMobile || reducedMotion
+  const copyRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const copy = copyRef.current
+    if (!copy) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const navBottom = 64
+      const top = copy.getBoundingClientRect().top
+      // Hide the headline and CTAs before they slide under the sticky nav.
+      const fadeStart = navBottom + 72
+      const fadeEnd = navBottom + 10
+      const opacity = top >= fadeStart ? 1 : top <= fadeEnd ? 0 : (top - fadeEnd) / (fadeStart - fadeEnd)
+      copy.style.opacity = opacity.toFixed(3)
+      copy.style.pointerEvents = opacity < 0.05 ? "none" : "auto"
+    }
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    const stop = onSiteScroll(onScroll)
+    return () => {
+      stop()
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
-    <section id="home" className="relative isolate min-h-[100svh] overflow-hidden pt-16">
+    <section id="home" className="relative isolate min-h-[calc(100svh-4rem)] overflow-hidden pb-10">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -33,7 +63,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col items-center justify-center px-4 pb-10 pt-2 text-center sm:px-6 [@media(max-height:700px)]:justify-start [@media(max-height:700px)]:pb-4 [@media(max-height:700px)]:pt-2">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col items-center justify-center px-4 pb-8 pt-2 text-center sm:px-6 [@media(max-height:700px)]:justify-start [@media(max-height:700px)]:pb-4 [@media(max-height:700px)]:pt-2">
         <div className="flex w-full flex-col items-center">
           <div
             id="hero-stage"
@@ -46,37 +76,46 @@ export default function Hero() {
             )}
           </div>
 
-          <motion.h1
-            className="relative z-10 max-w-3xl text-balance font-display text-[1.85rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-[2.4rem] md:text-[2.7rem] lg:text-[3rem] [@media(max-height:700px)]:text-[1.65rem] [@media(max-height:700px)]:leading-[1.06] md:[@media(max-height:700px)]:text-[1.9rem]"
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.06, ease: easeOut }}
-          >
-            {siteConfig.tagline}
-          </motion.h1>
+          <div ref={copyRef} className="relative z-10 flex w-full flex-col items-center">
+            <motion.h1
+              className="max-w-3xl text-balance font-display text-[1.85rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-[2.4rem] md:text-[2.7rem] lg:text-[3rem] [@media(max-height:700px)]:text-[1.65rem] [@media(max-height:700px)]:leading-[1.06] md:[@media(max-height:700px)]:text-[1.9rem]"
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.06, ease: easeOut }}
+            >
+              {siteConfig.tagline}
+            </motion.h1>
 
-          <motion.p
-            className="relative z-10 mt-3 max-w-xl text-base leading-snug text-slate-300 sm:text-lg [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-[0.95rem]"
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: easeOut }}
-          >
-            {siteConfig.heroSupport}
-          </motion.p>
+            <motion.p
+              className="mt-3 max-w-xl text-base leading-snug text-slate-300 sm:text-lg [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-[0.95rem]"
+              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: easeOut }}
+            >
+              {siteConfig.heroSupport}
+            </motion.p>
 
-          <motion.div
-            className="relative z-10 mt-5 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:mt-6 sm:w-auto sm:max-w-none sm:flex-row sm:items-center [@media(max-height:700px)]:mt-3"
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.26, ease: easeOut }}
-          >
-            <Link href="/contact" className="btn-primary h-12 sm:min-w-36">
-              Book a call
-            </Link>
-            <Link href="#work" className="btn-secondary h-12 sm:min-w-36">
+            <motion.div
+              className="mt-5 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:mt-6 sm:w-auto sm:max-w-none sm:flex-row sm:items-center [@media(max-height:700px)]:mt-3"
+              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.26, ease: easeOut }}
+            >
+              <Link href="/contact" className="btn-primary h-12 sm:min-w-36">
+                Book a call
+              </Link>
+            <Link
+              href="#work"
+              className="btn-secondary h-12 sm:min-w-36"
+              onClick={(event) => {
+                event.preventDefault()
+                document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }}
+            >
               See work
             </Link>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
