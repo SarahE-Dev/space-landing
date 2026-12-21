@@ -17,7 +17,7 @@ export default function CaseStudies() {
     <section id="work" className="relative z-10 bg-[#05010d] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <h2 className="font-display text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-          Selected work
+          Work
         </h2>
 
         <div className="mt-8 space-y-8">
@@ -30,7 +30,7 @@ export default function CaseStudies() {
               transition={{ duration: 0.56, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden rounded-[var(--radius)] border border-white/[0.12] bg-white/[0.02]"
             >
-              <div className="relative min-h-[220px] bg-slate-950/60 sm:min-h-[340px] lg:min-h-[420px]">
+                <div className="relative min-h-[200px] bg-slate-950/60 sm:min-h-[280px] lg:min-h-[320px]">
                 <Image
                   src={study.image}
                   alt={`${study.title} preview`}

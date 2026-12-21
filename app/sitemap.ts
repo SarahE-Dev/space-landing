@@ -11,11 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    {
-      url: `${siteConfig.url}/projects`,
+    ...["/about", "/work", "/services", "/pricing", "/projects", "/contact"].map((path) => ({
+      url: `${siteConfig.url}${path}`,
       lastModified,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.8,
-    },
+    })),
   ]
 }

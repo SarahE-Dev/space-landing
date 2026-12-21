@@ -5,7 +5,7 @@ import ProjectGrid from "@/components/site/project-grid"
 import { siteConfig } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: `Projects | ${siteConfig.name}`,
+  title: "Projects",
   description:
     "Selected websites, web apps, and AI/ML projects by Sarah Eatherly, including Bloom Housing, BlueZack, Neon Link, and more.",
   alternates: {
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
             All projects
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
-            Full archive of shipped work. Featured case studies live on the homepage.
+            Full archive of shipped work. Featured case studies live on the Work page.
             Some dashboard screenshots use fictional demonstration data; displayed figures are not claims of measured impact.
           </p>
 

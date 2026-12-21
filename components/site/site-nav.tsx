@@ -9,32 +9,15 @@ import { navItems, siteConfig } from "@/lib/content"
 
 export default function SiteNav() {
   const pathname = usePathname()
-  const isHome = pathname === "/"
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState("")
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 16)
-      if (!isHome) {
-        setActive(pathname === "/projects" ? "/projects" : "")
-        return
-      }
-      const ids = ["services", "work", "pricing", "about"]
-      let current = ""
-      for (const id of ids) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        const rect = el.getBoundingClientRect()
-        if (rect.top <= 160 && rect.bottom > 160) current = `#${id}`
-      }
-      setActive(current)
-    }
+    const onScroll = () => setScrolled(window.scrollY > 16)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
-  }, [isHome, pathname])
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
@@ -42,20 +25,6 @@ export default function SiteNav() {
       document.body.style.overflow = ""
     }
   }, [open])
-
-  const resolveHref = (href: string) => {
-    if (href.startsWith("#")) return isHome ? href : `/${href}`
-    return href
-  }
-
-  const handleNav = (href: string) => {
-    setOpen(false)
-    if (href.startsWith("#") && isHome) {
-      const el = document.querySelector(href)
-      el?.scrollIntoView({ behavior: "smooth", block: "start" })
-      setActive(href)
-    }
-  }
 
   return (
     <header
@@ -65,7 +34,7 @@ export default function SiteNav() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="shrink-0 font-display text-lg font-semibold tracking-tight text-white sm:text-xl"
@@ -76,21 +45,23 @@ export default function SiteNav() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={resolveHref(item.href)}
-              onClick={() => handleNav(item.href)}
-              aria-current={active === item.href ? "page" : undefined}
-              className={`rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-medium tracking-tight transition hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:text-cyan-200 ${
-                active === item.href ? "bg-white/[0.05] text-white" : "text-slate-300"
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
-          <Link href={isHome ? "#contact" : "/#contact"} className="btn-primary ml-2 h-10 px-5">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          {navItems.map((item) => {
+            const active = pathname === item.href
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-[var(--radius-sm)] px-2.5 py-2 text-[13px] font-medium tracking-tight transition hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:text-cyan-200 ${
+                  active ? "bg-white/[0.05] text-white" : "text-slate-300"
+                }`}
+              >
+                {item.name}
+              </Link>
+            )
+          })}
+          <Link href="/contact" className="btn-primary ml-2 h-10 px-5">
             Book a call
           </Link>
         </nav>
@@ -123,20 +94,19 @@ export default function SiteNav() {
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
-                    href={resolveHref(item.href)}
-                    onClick={() => handleNav(item.href)}
-                    className="rounded-[var(--radius-sm)] px-3 py-3.5 text-lg font-medium tracking-tight text-slate-200 transition hover:bg-white/5 hover:text-cyan-200"
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`rounded-[var(--radius-sm)] px-3 py-3.5 text-lg font-medium tracking-tight transition hover:bg-white/5 hover:text-cyan-200 ${
+                      pathname === item.href ? "text-white" : "text-slate-200"
+                    }`}
                   >
                     {item.name}
                   </Link>
                 ))}
               </div>
               <div className="border-t border-white/[0.12] pt-5">
-                <Link
-                  href={isHome ? "#contact" : "/#contact"}
-                  onClick={() => setOpen(false)}
-                  className="btn-primary w-full"
-                >
+                <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full">
                   Book a call
                 </Link>
               </div>

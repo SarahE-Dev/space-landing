@@ -2,8 +2,8 @@ import Link from "next/link"
 import { siteConfig } from "@/lib/content"
 
 const footerLinks = [
-  { name: "Work", href: "/#work" },
-  { name: "Pricing", href: "/#pricing" },
+  { name: "Work", href: "/work" },
+  { name: "Pricing", href: "/pricing" },
   { name: "Projects", href: "/projects" },
   { name: "Resume", href: siteConfig.resumePath },
 ]
@@ -18,7 +18,7 @@ export default function SiteFooter() {
               {siteConfig.name}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Freelance websites, web apps, and AI solutions, based in {siteConfig.location}.
+              Freelance websites, web apps, and AI solutions.
             </p>
           </div>
 

@@ -78,7 +78,7 @@ export default function Pricing() {
 
                 <div className="mt-auto flex pt-6">
                   <Link
-                    href="#contact"
+                    href="/contact"
                     className={`w-full ${pkg.recommended ? "btn-primary" : "btn-secondary"}`}
                   >
                     Book a call
@@ -107,7 +107,7 @@ export default function Pricing() {
               {carePlan.description} {carePlan.features.join(" · ")}.
             </p>
           </div>
-          <Link href="#contact" className="btn-secondary shrink-0 px-6">
+          <Link href="/contact" className="btn-secondary shrink-0 px-6">
             Book a call
           </Link>
         </div>
