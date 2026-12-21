@@ -53,17 +53,21 @@ export default function CaseStudies() {
                   0{index + 1} / 04
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2 p-4">
-                {study.highlights.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
+              {study.highlights.length > 0 && (
+                <div className="flex flex-wrap gap-2 p-4">
+                  {study.highlights.map((item) => (
+                    <span key={item} className="chip">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              )}
               <details className="border-t border-white/[0.08] px-4 py-3 text-sm text-slate-300">
                 <summary className="cursor-pointer text-cyan-200">Details</summary>
                 <p className="mt-3 leading-relaxed">{study.problem}</p>
-                <p className="mt-2 leading-relaxed text-slate-400">{publicResult(study.result)}</p>
+                {publicResult(study.result) ? (
+                  <p className="mt-2 leading-relaxed text-slate-400">{publicResult(study.result)}</p>
+                ) : null}
               </details>
             </motion.article>
           ))}

@@ -90,22 +90,17 @@ export const featuredCaseStudies = [
   },
   {
     id: "hrpr",
-    title: "HRPR: HR policy voice assistant",
+    title: "HRPR was an AI agent that could be an expert in anything.",
     client: "Banyan Labs",
     role: "Software Engineer · AI Systems",
     period: "Agentic AI · Knowledge systems",
     problem:
-      "HR teams need policy answers and real actions in one conversation, not a chatbot that only retrieves text.",
+      "HRPR was an AI agent that could be an expert in anything.",
     built:
-      "A production HR voice assistant that connects policy knowledge with real actions, using retrieval, conversational memory, and dynamically discovered tools. At Banyan Labs, I designed the Python orchestration layer, built semantic retrieval with Titan Embeddings and ChromaDB, and architected a ToolRegistry for MCP discovery. I also led the move from OpenAI to Bedrock Nova while preserving latency and accuracy.",
-    result:
-      "Production assistant on AWS Bedrock with RAG, MCP tool discovery, and conversational memory. [MEASURED IMPACT METRIC: confirm with Sarah if any]",
+      "HRPR was an AI agent that could be an expert in anything.",
+    result: "",
     technologies: ["AWS Bedrock", "RAG", "MCP", "Python", "ChromaDB", "Titan Embeddings"],
-    highlights: [
-      "Policy answers and real actions in one conversation",
-      "Retrieval with Titan Embeddings and ChromaDB",
-      "MCP tool discovery, moved from OpenAI to Bedrock Nova",
-    ],
+    highlights: [],
     image: "/projects/hrpr-orb.webp",
     liveUrl: undefined as string | undefined,
     githubUrl: undefined as string | undefined,
@@ -173,7 +168,7 @@ export const allProjects = [
     id: "hrpr",
     title: "HRPR",
     description:
-      "Production HR voice assistant connecting policy knowledge with real actions via retrieval, conversational memory, and MCP tool discovery. Built at Banyan Labs on AWS Bedrock.",
+      "HRPR was an AI agent that could be an expert in anything.",
     image: "/projects/hrpr-orb.webp",
     technologies: ["AWS Bedrock", "RAG", "MCP", "Python"],
     category: "fullstack" as const,
@@ -334,7 +329,7 @@ export const aboutContent = {
     },
     {
       label: "Banyan Labs",
-      detail: "Software Engineer · AI Systems for the HRPR voice assistant with RAG/MCP",
+      detail: "HRPR was an AI agent that could be an expert in anything.",
     },
     {
       label: "Freelance",
@@ -369,7 +364,7 @@ export const experience = [
     title: "Software Engineer · AI Systems",
     company: "Banyan Labs",
     description:
-      "Designed the Python orchestration layer for HRPR, a production HR voice assistant. Built semantic retrieval with Titan Embeddings and ChromaDB, architected a ToolRegistry for MCP discovery, and led the move from OpenAI to Bedrock Nova while preserving latency and accuracy.",
+      "HRPR was an AI agent that could be an expert in anything.",
     technologies: ["AWS Bedrock", "RAG", "MCP", "Python", "ChromaDB"],
   },
   {
