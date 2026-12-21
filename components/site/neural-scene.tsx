@@ -227,9 +227,9 @@ function ShaderCore({
   return (
     <group ref={groupRef}>
       {/* Soft bloom sprites: luminous but controlled */}
-      <GlowSprite color="#7dd3e8" scale={3.3} opacity={0.5} />
-      <GlowSprite color="#d484b5" scale={2.6} opacity={0.36} />
-      <GlowSprite color="#e8f7fc" scale={1.35} opacity={0.62} />
+      <GlowSprite color="#7dd3e8" scale={4.1} opacity={0.62} />
+      <GlowSprite color="#d484b5" scale={3.1} opacity={0.46} />
+      <GlowSprite color="#e8f7fc" scale={1.55} opacity={0.74} />
 
       <mesh ref={shellRef}>
         <sphereGeometry args={[0.9, 48, 48]} />
@@ -566,8 +566,8 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
     }
 
     if (parallaxRef.current) {
-      const tx = pointer.current.x * (0.18 + morph.current * 0.08)
-      const ty = pointer.current.y * 0.1
+      const tx = pointer.current.x * (0.26 + morph.current * 0.1)
+      const ty = pointer.current.y * 0.14
       parallaxRef.current.rotation.y += (tx - parallaxRef.current.rotation.y) * 0.07
       parallaxRef.current.rotation.x += (-ty - parallaxRef.current.rotation.x) * 0.07
       parallaxRef.current.position.x += (pointer.current.x * 0.08 - parallaxRef.current.position.x) * 0.05
@@ -596,9 +596,9 @@ function SceneContent({ quality, scrollProgress }: ExperienceProps) {
             links={graph.links}
             animate
             morph={morph}
-            count={light ? 34 : 64}
+            count={light ? 42 : 84}
           />
-          <DriftField count={light ? 24 : 42} animate />
+          <DriftField count={light ? 32 : 56} animate />
         </group>
       </group>
     </>

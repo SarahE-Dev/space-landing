@@ -16,7 +16,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="Services"
           title="What I build for businesses"
-          description="Websites, web apps, and AI systems, shown as the work itself."
+          description="Websites, web apps, and AI systems."
         />
 
         <div className="grid gap-6 md:grid-cols-3">

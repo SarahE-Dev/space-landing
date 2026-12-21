@@ -16,9 +16,9 @@ export default function ContactSection() {
           description="Share the problem, timeline, and what “done” looks like. I’ll reply with next steps."
         />
         <div className="grid items-start gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="hidden lg:block">
+          <div>
             <SignalPanel label="From brief to next step" />
-            <ol className="mt-4 space-y-3 text-sm text-slate-300">
+            <ol className="mt-4 hidden space-y-3 text-sm text-slate-300 lg:block">
               <li className="surface px-4 py-3">1. Share the problem and timeline</li>
               <li className="surface px-4 py-3">2. Free call to scope the work</li>
               <li className="surface px-4 py-3">3. I reply with next steps</li>

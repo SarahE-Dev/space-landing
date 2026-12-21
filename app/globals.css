@@ -118,9 +118,22 @@ body {
     animation: rule-beam 7s linear infinite;
   }
 
+  .timeline-pulse {
+    animation: timeline-pulse 3.6s linear infinite;
+  }
+
   @keyframes diagram-flow {
     to {
       stroke-dashoffset: -28;
+    }
+  }
+
+  @keyframes timeline-pulse {
+    from {
+      left: 0%;
+    }
+    to {
+      left: 100%;
     }
   }
 
@@ -135,7 +148,8 @@ body {
 
   @media (prefers-reduced-motion: reduce) {
     .diagram-flow,
-    .section-rule-beam {
+    .section-rule-beam,
+    .timeline-pulse {
       animation: none;
     }
   }

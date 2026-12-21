@@ -42,15 +42,9 @@ export default function Hero() {
         }}
       />
 
-      {/* Mobile/reduced-motion art: bottom-right only, clear of copy + CTAs */}
-      {showFallback && (
-        <div
-          className={`pointer-events-none absolute z-0 ${
-            isMobile
-              ? "bottom-[-2%] right-[-10%] h-[24%] w-[58%] opacity-75"
-              : "inset-y-0 right-0 left-[44%] opacity-95"
-          }`}
-        >
+      {/* Desktop reduced-motion art stays in the right panel, clear of the copy. */}
+      {showFallback && !isMobile && (
+        <div className="pointer-events-none absolute inset-y-0 right-0 left-[44%] z-0 opacity-95">
           <ExperienceFallback />
         </div>
       )}
@@ -62,7 +56,7 @@ export default function Hero() {
         />
       )}
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-start px-4 pb-28 pt-10 sm:justify-center sm:px-6 sm:pb-16 sm:pt-8 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-start px-4 pb-6 pt-6 sm:justify-center sm:px-6 sm:pb-16 sm:pt-8 lg:px-8">
         <div className="max-w-xl lg:max-w-[48%]">
           <motion.p
             className="text-sm font-medium tracking-tight text-slate-300"
@@ -74,7 +68,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1
-            className="mt-4 max-w-xl text-balance font-display text-[2.15rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl md:text-[3.15rem] lg:text-[3.35rem]"
+            className="mt-3 max-w-xl text-balance font-display text-[1.95rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:mt-4 sm:text-5xl md:text-[3.15rem] lg:text-[3.35rem]"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08, ease: easeOut }}
@@ -100,7 +94,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center"
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.34, ease: easeOut }}
@@ -113,6 +107,11 @@ export default function Hero() {
             </Link>
           </motion.div>
         </div>
+        {showFallback && isMobile && (
+          <div className="pointer-events-none relative mt-5 h-36 w-full overflow-hidden">
+            <ExperienceFallback />
+          </div>
+        )}
       </div>
     </section>
   )
