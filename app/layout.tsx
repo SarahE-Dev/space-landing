@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | AI & Software Engineer`,
+    default: `${siteConfig.name} | AI and Software Engineer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.metaDescription,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} | AI & Software Engineer`,
+    title: `${siteConfig.name} | AI and Software Engineer`,
     description: siteConfig.metaDescription,
     siteName: siteConfig.name,
     images: [
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | AI & Software Engineer`,
+    title: `${siteConfig.name} | AI and Software Engineer`,
     description: siteConfig.metaDescription,
     creator: siteConfig.twitter,
     images: ["/og-image.jpg"],
@@ -107,7 +107,7 @@ const jsonLd = {
         addressCountry: "US",
       },
       sameAs: [siteConfig.github, siteConfig.linkedin],
-      jobTitle: "AI & Software Engineer",
+      jobTitle: "AI and Software Engineer",
       description: siteConfig.metaDescription,
       image: `${siteConfig.url}/og-image.jpg`,
     },

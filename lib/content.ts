@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Sarah Eatherly",
-  role: "AI & Software Engineer",
+  role: "AI and Software Engineer",
   email: "sarah@saraheatherly.dev",
   url: "https://saraheatherly.dev",
   github: "https://github.com/SarahE-Dev",
@@ -17,7 +17,7 @@ export const siteConfig = {
 }
 
 export const heroSpecialties = [
-  "I love AI. I love to make magic.",
+  "I love using AI to make magic.",
   "Voice AI & Realtime Agents",
   "Smart Workflows & MCP Systems",
   "Websites & Full-Stack Apps",
@@ -616,7 +616,7 @@ export const skillGroups = [
 ]
 
 export const aboutContent = {
-  headline: "I love what I do. I love AI, and I love to make magic.",
+  headline: "I love what I do, and I love using AI to make magic.",
   paragraphs: [
     "By day, I love my work at Fair Chance Futures: Program Manager for AI Lab (and previously AISE), Program Solutions Engineer for internal tools like the Progress Log, and Lead Engineer on Frankie.",
     "I'm always reading up on the latest tech, testing new AI tools, and taking on select freelance projects to turn bold ideas into live websites, apps, and AI systems.",
