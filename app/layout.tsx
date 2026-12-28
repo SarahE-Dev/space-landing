@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Syne, Sora } from "next/font/google"
+import { Syne, Sora, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { siteConfig } from "@/lib/content"
 
@@ -15,20 +15,28 @@ const sora = Sora({
   variable: "--font-sans",
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+})
+
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name}: AI-focused freelance engineer`,
+    default: `${siteConfig.name} | AI & Software Engineer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.metaDescription,
   keywords: [
     "Sarah Eatherly",
-    "freelance AI engineer",
+    "AI engineer",
+    "freelance software engineer",
+    "voice AI",
     "RAG assistant",
+    "AWS Bedrock",
     "Next.js developer",
-    "web apps",
+    "full stack web applications",
     "AI automation",
-    "full stack developer",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -38,14 +46,17 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
   icons: {
-    icon: [{ url: "/favicon.webp", sizes: "any" }, { url: "/favicon.png", sizes: "any" }],
+    icon: [
+      { url: "/favicon.webp", sizes: "any" },
+      { url: "/favicon.png", sizes: "any" },
+    ],
     apple: [{ url: "/favicon.png" }],
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name}: AI-focused freelance engineer`,
+    title: `${siteConfig.name} | AI & Software Engineer`,
     description: siteConfig.metaDescription,
     siteName: siteConfig.name,
     images: [
@@ -59,7 +70,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name}: AI-focused freelance engineer`,
+    title: `${siteConfig.name} | AI & Software Engineer`,
     description: siteConfig.metaDescription,
     creator: siteConfig.twitter,
     images: ["/og-image.jpg"],
@@ -77,7 +88,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#05010d",
+  themeColor: "#03010a",
   colorScheme: "dark",
 }
 
@@ -96,23 +107,23 @@ const jsonLd = {
         addressCountry: "US",
       },
       sameAs: [siteConfig.github, siteConfig.linkedin],
-      jobTitle: "Freelance Software Engineer",
+      jobTitle: "AI & Software Engineer",
       description: siteConfig.metaDescription,
       image: `${siteConfig.url}/og-image.jpg`,
     },
     {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.url}/#service`,
-      name: `${siteConfig.name} Freelance Engineering`,
+      name: `${siteConfig.name} Engineering`,
       url: siteConfig.url,
       image: `${siteConfig.url}/og-image.jpg`,
       description: siteConfig.metaDescription,
       provider: { "@id": `${siteConfig.url}/#person` },
       areaServed: "Worldwide",
       serviceType: [
-        "Website development",
-        "Web application development",
-        "AI assistants and automation",
+        "Business website development",
+        "Full-stack web application development",
+        "AI assistants, RAG, and workflow automation",
       ],
     },
   ],
@@ -124,8 +135,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${sora.variable}`}>
-      <body className="font-sans antialiased">
+    <html
+      lang="en"
+      className={`${syne.variable} ${sora.variable} ${jetbrainsMono.variable} dark`}
+    >
+      <body className="min-h-screen bg-[#03010a] font-sans text-slate-100 antialiased selection:bg-cyan-400/30 selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

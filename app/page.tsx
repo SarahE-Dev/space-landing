@@ -1,31 +1,32 @@
-import SiteNav from "@/components/site/site-nav"
-import SiteExperience from "@/components/site/site-experience"
-import AmbientGrid from "@/components/site/ambient-grid"
-import Hero from "@/components/site/hero"
-import HomeFeatured from "@/components/site/home-featured"
-import SiteFooter from "@/components/site/site-footer"
-import LegacyHashRedirect from "@/components/site/legacy-hash-redirect"
-import ScrollShell from "@/components/site/scroll-shell"
+import CosmicBackdrop from "@/components/site/cosmic-backdrop"
+import CyberNav from "@/components/site/cyber-nav"
+import ScrollRail from "@/components/site/scroll-rail"
+import CyberHero from "@/components/site/cyber-hero"
+import WorkShowcase from "@/components/site/work-showcase"
+import ServicesSection from "@/components/site/services-section"
+import PricingSection from "@/components/site/pricing-section"
+import AboutSection from "@/components/site/about-section"
+import ContactHub from "@/components/site/contact-hub"
+import CyberFooter from "@/components/site/cyber-footer"
 
 export default function HomePage() {
   return (
-    <div className="relative h-[100svh] overflow-hidden bg-[#05010d] text-slate-100">
-      <AmbientGrid />
-      <SiteExperience />
-      <LegacyHashRedirect />
-      <div className="relative z-10 isolate h-full">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <SiteNav />
-        <ScrollShell>
-          <main id="main">
-            <Hero />
-            <HomeFeatured />
-          </main>
-          <SiteFooter />
-        </ScrollShell>
-      </div>
+    <div className="relative min-h-screen overflow-x-clip bg-[#03010a] text-slate-100">
+      <CosmicBackdrop />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <CyberNav />
+      <ScrollRail />
+      <main id="main" className="relative z-10">
+        <CyberHero />
+        <WorkShowcase />
+        <ServicesSection />
+        <PricingSection />
+        <AboutSection />
+        <ContactHub />
+      </main>
+      <CyberFooter />
     </div>
   )
 }
