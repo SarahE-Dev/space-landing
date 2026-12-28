@@ -10,7 +10,7 @@
 
 ## 🚀 Software Engineer | AI/ML Specialist | Full-Stack Developer
 
-When I learned to code, everything clicked. I finally found the one thing I truly loved and was naturally good at. Now I get to make magic every day—turning ideas into reality and solving problems in ways I never imagined possible.
+When I learned to code, everything clicked. I finally found the one thing I truly loved and was naturally good at. Now I get to make magic every day, turning ideas into reality and solving problems in ways I never imagined possible.
 
 ### 🌟 Current Focus
 - 🔭 **Currently Building:** [HRPR](https://hrpr.banyanlabs.io) - AI Voice Assistant showcased at ACA Conference 2025
@@ -20,7 +20,7 @@ When I learned to code, everything clicked. I finally found the one thing I trul
 - 🤝 **Open To:** Collaborating on innovative AI/ML projects and full-stack applications
 
 ### 💡 What I Do Best
-I specialize in AI/ML integration and full-stack development, creating innovative solutions that bridge technical complexity with user-friendly design. From building AI voice assistants with RAG systems to crafting responsive web platforms—I love pushing boundaries and creating solutions that make a real difference.
+I specialize in AI/ML integration and full-stack development, creating innovative solutions that bridge technical complexity with user-friendly design. From building AI voice assistants with RAG systems to crafting responsive web platforms, I love pushing boundaries and creating solutions that make a real difference.
 
 ---
 
@@ -136,7 +136,7 @@ Next.js chat application with cyberpunk-inspired design and modern UI/UX.
 
 ## 💭 Philosophy
 
-> "The best code doesn't just solve problems—it creates possibilities."
+> "The best code doesn't just solve problems. It creates possibilities."
 
 Every project is an opportunity to push boundaries, learn something new, and create solutions that make a real difference. That's the magic I bring to everything I build.
 
@@ -144,7 +144,7 @@ Every project is an opportunity to push boundaries, learn something new, and cre
 
 ## 🤝 Let's Connect!
 
-I'm always open to interesting conversations and collaboration opportunities. Whether you want to discuss AI/ML, full-stack development, or just chat about cool projects—feel free to reach out!
+I'm always open to interesting conversations and collaboration opportunities. Whether you want to discuss AI/ML, full-stack development, or just chat about cool projects, feel free to reach out!
 
 <div align="center">
 
