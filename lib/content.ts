@@ -316,10 +316,8 @@ export const allProjects = [
 export const aboutContent = {
   headline: "AI and software engineering for real products",
   paragraphs: [
-    "I’m Sarah, an engineer based in Tennessee working across AI systems and full-stack software.",
-    "I design and implement the application layers around AI: retrieval, tool integration, conversation state, evaluation, and deployment.",
-    "My work spans voice interfaces, retrieval pipelines, tool orchestration, and the full-stack products that bring them together.",
-    "When I learned to code, everything clicked: turning ideas into working systems. From AI voice assistants with RAG to education platforms and business websites, I bridge technical complexity with software people can actually use.",
+    "I love what I do. I love AI, and I love to make magic.",
+    "I’m always reading up on the latest tech and how I can improve workflows.",
   ],
   quote: "The best code doesn't just solve problems. It creates possibilities.",
   highlights: [

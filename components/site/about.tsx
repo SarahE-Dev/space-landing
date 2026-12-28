@@ -18,6 +18,13 @@ export default function About() {
         <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <SectionHeading eyebrow="About" title={aboutContent.headline} />
+            <div className="-mt-4 mb-6 max-w-xl space-y-3">
+              {aboutContent.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-base leading-relaxed text-slate-300 sm:text-lg">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
             <div className="mt-2">
               <Link href={siteConfig.resumePath} download className="btn-secondary gap-2">
                 <Download className="h-4 w-4" />
